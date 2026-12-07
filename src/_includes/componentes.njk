@@ -1,0 +1,18 @@
+{#
+  Componentes del sistema (equivalentes a los componentes de Figma).
+  Uso: {% from "componentes.njk" import imagen, boton %}
+#}
+
+{# Imagen: si hay archivo lo muestra; si no, deja el placeholder lila del diseño #}
+{% macro imagen(src, alt, clase) %}
+  {% if src %}
+    <img class="{{ clase }} imagen" src="{{ src }}" alt="{{ alt }}" loading="lazy">
+  {% else %}
+    <div class="placeholder {{ clase }}">{{ alt }}</div>
+  {% endif %}
+{% endmacro %}
+
+{# Botón píldora. tipo: primario | secundario | oscuro #}
+{% macro boton(texto, href, tipo="primario", extra="") %}
+  <a class="btn btn--{{ tipo }}" href="{{ href or '#' }}" {{ extra | safe }}>{{ texto }}</a>
+{% endmacro %}

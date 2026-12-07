@@ -1,0 +1,34 @@
+[
+  {
+    "titulo": "Crédito Digital TAPP",
+    "meta": "TAPP · Caja Los Andes · 2023–2026",
+    "descripcion": "Simulación, validaciones de identidad, firma electrónica avanzada y contratación de un crédito 100% digital.",
+    "imagen": "",
+    "imagenAlt": "[Imagen: pantallas de simulación y firma]",
+    "url": "/casos/credito-digital-tapp/"
+  },
+  {
+    "titulo": "Tarjetas TAPP",
+    "meta": "TAPP · Tarjetas",
+    "descripcion": "El ciclo completo de una tarjeta: solicitud, fabricación, despacho, seguimiento y bloqueo.",
+    "imagen": "",
+    "imagenAlt": "[Imagen: seguimiento de tarjeta]",
+    "url": ""
+  },
+  {
+    "titulo": "Postcrédito 3R",
+    "meta": "Caja Los Andes · Postcrédito · ~1 año",
+    "descripcion": "Reprogramación, repactación y refinanciamiento. Diseñado y desarrollado; no llegó a producción.",
+    "imagen": "",
+    "imagenAlt": "[Imagen: flujo de repactación]",
+    "url": ""
+  },
+  {
+    "titulo": "Webpay / Transbank",
+    "meta": "Transbank · vía TINET · ~1,5 años",
+    "descripcion": "Pagos digitales más simples: fichas de producto, pagos con QR y transferencias, validados con usuarios.",
+    "imagen": "",
+    "imagenAlt": "[Imagen: checkout Webpay]",
+    "url": ""
+  }
+]

@@ -1,0 +1,70 @@
+---
+layout: layouts/base.njk
+nav: caso
+---
+{% from "componentes.njk" import imagen, boton %}
+
+<section class="caso-encabezado section">
+  <p class="eyebrow">{{ eyebrow }}</p>
+  <h1 class="caso-encabezado__titular">{{ titular }}</h1>
+  <p class="caso-encabezado__bajada">{{ bajada }}</p>
+</section>
+
+<section class="section">
+  <dl class="ficha">
+    {% for dato in ficha %}
+    <div><dt>{{ dato.etiqueta }}</dt><dd>{{ dato.valor }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="imagen-principal section">
+  {{ imagen(imagenPrincipal.src, imagenPrincipal.alt, "imagen-principal__img") }}
+</section>
+
+<section class="bloque-texto section">
+  <h2 class="bloque-texto__titulo">Contexto</h2>
+  <div class="bloque-texto__cuerpo">
+    {% for parrafo in contexto %}<p>{{ parrafo }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="aporte section">
+  <h2 class="titulo-40">Mi aporte y el del equipo</h2>
+  <div class="aporte__columnas">
+    <div class="aporte__col">
+      <h3>Lo que hice yo</h3>
+      <ul>{% for item in aporte.yo %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div class="aporte__col aporte__col--equipo">
+      <h3>Lo que decidimos como equipo</h3>
+      <ul>{% for item in aporte.equipo %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="decisiones section">
+  <h2 class="titulo-40">Decisiones clave</h2>
+  {% for d in decisiones %}
+  <article class="decision">
+    <div class="decision__texto">
+      <p class="decision__etiqueta">{{ "0" if loop.index < 10 }}{{ loop.index }} · {{ d.tema }}</p>
+      <h3 class="decision__titulo">{{ d.titulo }}</h3>
+      <p class="decision__desc">{{ d.descripcion }}</p>
+    </div>
+    {{ imagen(d.imagen, d.imagenAlt, "decision__imagen") }}
+  </article>
+  {% endfor %}
+</section>
+
+<section class="bloque-texto resultados section">
+  <h2 class="bloque-texto__titulo">Resultados y aprendizajes</h2>
+  <div class="bloque-texto__cuerpo">
+    {% for parrafo in resultados %}<p>{{ parrafo }}</p>{% endfor %}
+  </div>
+</section>
+
+<nav class="nav-casos section" aria-label="Casos">
+  {{ boton("← Volver a casos", "/#casos", "secundario") }}
+  {% if siguiente %}{{ boton("Siguiente: " + siguiente.titulo + " →", siguiente.url) }}{% endif %}
+</nav>

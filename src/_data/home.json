@@ -1,0 +1,39 @@
+{
+  "especialidades": [
+    "Crédito digital y postcrédito",
+    "Medios de pago y tarjetas",
+    "Investigación con usuarios",
+    "Design Systems"
+  ],
+  "principios": [
+    {
+      "titulo": "Entender antes de dibujar",
+      "descripcion": "Levanto el problema con negocio, POs, desarrollo, operaciones y servicio al cliente, e identifico las restricciones desde el inicio."
+    },
+    {
+      "titulo": "Bajar la carga cognitiva",
+      "descripcion": "En productos financieros, menos pasos y menos texto ayudan a que las personas entiendan lo que están contratando."
+    },
+    {
+      "titulo": "Negociar con las restricciones",
+      "descripcion": "Cuestiono requerimientos y llevo alternativas viables a legal, desarrollo y negocio. Lo que no cabe hoy, lo dejo documentado."
+    },
+    {
+      "titulo": "Decidir con datos reales",
+      "descripcion": "Funnels de abandono, tickets de servicio al cliente, comentarios en tiendas de apps y testeos moderados."
+    }
+  ],
+  "trayectoria": [
+    { "periodo": "2023 – 2026", "detalle": "TAPP y Caja Los Andes — crédito digital, tarjetas y postcrédito" },
+    { "periodo": "~1,5 años", "detalle": "Transbank (vía TINET) — Webpay y medios de pago" },
+    { "periodo": "Antes", "detalle": "Mercadito Nacional (e-commerce) y Mutual de Seguridad vía Flagare" },
+    { "periodo": "2020", "detalle": "Bootcamp UX/UI, Talento Digital — reconversión al diseño digital" },
+    { "periodo": "Oficios", "detalle": "~8 años en fábrica de muebles (jefa de taller), construcción y emprendimiento propio" },
+    { "periodo": "Formación", "detalle": "Diseñadora Industrial UTEM · Diplomado en Diseño de Servicios UC (2025)" }
+  ],
+  "comunidad": [
+    "Mentora en +Mujeres en UX · líder LATAM 2025",
+    "Coach en bootcamps UX/UI, UDD",
+    "Agentes de IA, Coderhouse"
+  ]
+}

@@ -1,0 +1,371 @@
+/* ============================================================
+   Tokens (variables de Figma)
+   ============================================================ */
+:root {
+  --fondo: #dce6ff;
+  --superficie: #ffffff;
+  --superficie-suave: #eef2ff;
+  --texto: #20274c;
+  --texto-secundario: #3c4570;
+  --texto-terciario: #4a5383;
+  --borde: #b8c5ec;
+  --acento: #a58aff;
+  --acento-texto: #5a3fd1;
+  --placeholder: #e6deff;
+  --oscuro-borde: #3a4270;
+  --oscuro-meta: #a9b2da;
+  --oscuro-texto: #c9d0ee;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  --pad-x: 152px;
+  --max: 1136px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+a { color: inherit; text-decoration: none; }
+
+.display { font-family: var(--font-display); font-weight: 700; }
+
+/* Contenedor de sección: 152px laterales en 1440, centrado en pantallas más anchas */
+.section {
+  padding-left: max(var(--pad-x), calc((100% - var(--max)) / 2));
+  padding-right: max(var(--pad-x), calc((100% - var(--max)) / 2));
+}
+
+/* ============================================================
+   Componentes
+   ============================================================ */
+
+/* Botón píldora */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: normal;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 2px solid var(--acento-texto); outline-offset: 3px; }
+.btn--primario { background: var(--acento); color: var(--texto); padding: 14px 24px; border: 0; }
+.btn--primario:hover { background: #9576ff; }
+.btn--secundario { border-color: var(--texto); color: var(--texto); background: transparent; }
+.btn--secundario:hover { background: var(--texto); color: var(--superficie); }
+.btn--oscuro { background: var(--texto); color: var(--superficie); border: 0; }
+.btn--oscuro:hover { background: #2d3566; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+
+/* Navegación */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--borde);
+}
+.nav__logo { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+.nav__enlaces { display: flex; align-items: center; gap: 8px; }
+.nav__enlace {
+  padding: 12px 14px;
+  font-weight: 500;
+  font-size: 16px;
+  border-radius: 8px;
+}
+.nav__enlace:hover { color: var(--acento-texto); }
+.nav__volver { display: inline-block !important; }
+
+/* Imagen real (reemplaza al placeholder cuando hay archivo) */
+.imagen { display: block; width: 100%; object-fit: cover; }
+
+/* Sobretítulo */
+.eyebrow {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--acento-texto);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.meta { font-weight: 600; font-size: 13px; color: var(--texto-terciario); }
+
+.titulo-seccion {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.48px;
+}
+
+/* Placeholder de imagen */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--placeholder);
+  color: var(--acento-texto);
+  font-weight: 500;
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+/* Tarjeta de caso */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--superficie);
+  border-radius: 20px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(32, 39, 76, .08); }
+.tarjeta__imagen { height: 300px; border-radius: 12px; }
+.tarjeta__info { display: flex; flex-direction: column; gap: 8px; padding: 0 4px 4px; }
+.tarjeta__titulo { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.15; }
+.tarjeta__desc { font-size: 16px; line-height: 1.5; color: var(--texto-secundario); }
+.tarjeta__cta { font-weight: 600; font-size: 15px; color: var(--acento-texto); }
+
+/* Principio */
+.principio {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 2px solid var(--texto);
+}
+.principio__num { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--acento-texto); }
+.principio__titulo { font-weight: 600; font-size: 20px; }
+.principio__desc { font-size: 16px; line-height: 1.55; color: var(--texto-secundario); }
+
+/* Fila trayectoria */
+.fila {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-top: 1px solid var(--oscuro-borde);
+}
+.fila:last-child { border-bottom: 1px solid var(--oscuro-borde); }
+.fila__periodo { width: 140px; flex-shrink: 0; font-size: 15px; color: var(--oscuro-meta); }
+.fila__detalle { flex: 1; font-size: 17px; color: var(--superficie); }
+
+/* Etiqueta */
+.etiqueta {
+  display: inline-flex;
+  padding: 10px 16px;
+  border: 1px solid var(--oscuro-borde);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--superficie);
+  white-space: nowrap;
+}
+
+/* Decisión */
+.decision { display: flex; gap: 40px; align-items: center; }
+.decision__texto { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.decision__etiqueta { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--acento-texto); }
+.decision__titulo { font-weight: 600; font-size: 26px; line-height: 1.25; }
+.decision__desc { font-size: 17px; line-height: 1.6; color: var(--texto-secundario); }
+.decision__imagen { flex: 1; min-width: 0; height: 340px; border-radius: 16px; }
+
+/* ============================================================
+   Home
+   ============================================================ */
+.hero {
+  display: flex;
+  gap: 48px;
+  align-items: flex-end;
+  padding-top: 96px;
+  padding-bottom: 80px;
+}
+.hero__presentacion { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.hero__titular {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.02;
+  letter-spacing: -1.44px;
+}
+.hero__bajada { max-width: 640px; font-size: 20px; line-height: 1.55; color: var(--texto-secundario); }
+
+.especialidades { width: 280px; flex-shrink: 0; }
+.especialidades .meta { margin-bottom: 6px; }
+.especialidades ul { list-style: none; padding: 0; }
+.especialidades li {
+  padding: 12px 0;
+  font-size: 17px;
+  border-top: 1px solid var(--borde);
+}
+.especialidades li:last-child { border-bottom: 1px solid var(--borde); }
+
+.casos {
+  background: var(--superficie-suave);
+  padding-top: 88px;
+  padding-bottom: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.casos__encabezado { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.casos__bajada { width: 420px; font-size: 16px; line-height: 1.5; color: var(--texto-secundario); }
+.grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+
+.como-trabajo { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 40px; }
+.principios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+
+.trayectoria {
+  background: var(--texto);
+  padding-top: 96px;
+  padding-bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.trayectoria__contenido { display: flex; gap: 56px; align-items: flex-start; }
+.trayectoria__intro { width: 320px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+.trayectoria__intro .titulo-seccion { color: var(--superficie); }
+.trayectoria__bajada { font-size: 17px; line-height: 1.6; color: var(--oscuro-texto); }
+.linea-tiempo { flex: 1; min-width: 0; }
+.comunidad { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.contacto { padding-top: 104px; padding-bottom: 64px; display: flex; flex-direction: column; gap: 28px; }
+.contacto__titulo {
+  max-width: 820px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -1.12px;
+}
+.contacto__bajada { max-width: 620px; font-size: 18px; line-height: 1.55; color: var(--texto-secundario); }
+.pie { padding-top: 24px; border-top: 1px solid var(--borde); font-size: 14px; color: var(--texto-terciario); }
+
+/* ============================================================
+   Página de caso
+   ============================================================ */
+.caso-encabezado { padding-top: 80px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 24px; }
+.caso-encabezado__titular {
+  max-width: 940px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.04;
+  letter-spacing: -1.28px;
+}
+.caso-encabezado__bajada { max-width: 720px; font-size: 20px; line-height: 1.55; color: var(--texto-secundario); }
+
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+.ficha div { display: flex; flex-direction: column; gap: 6px; }
+.ficha dd { margin: 0; font-size: 17px; }
+.ficha dt { font-weight: 600; font-size: 13px; color: var(--texto-terciario); }
+
+.imagen-principal { padding-top: 48px; padding-bottom: 48px; }
+.imagen-principal__img { height: 560px; border-radius: 20px; font-size: 15px; }
+
+.bloque-texto { display: flex; gap: 48px; align-items: flex-start; padding-top: 48px; padding-bottom: 48px; }
+.bloque-texto__titulo {
+  width: 280px;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.1;
+}
+.bloque-texto__cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 18px; line-height: 1.6; color: var(--texto-secundario); }
+
+.titulo-40 { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1.1; }
+
+.aporte { background: var(--superficie-suave); padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 32px; }
+.aporte__columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.aporte__col { background: var(--superficie); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.aporte__col h3 { font-weight: 600; font-size: 20px; color: var(--acento-texto); }
+.aporte__col--equipo h3 { color: var(--texto-terciario); }
+.aporte__col ul { padding-left: 25.5px; font-size: 17px; line-height: 1.5; }
+
+.decisiones { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 56px; }
+
+.resultados { background: var(--texto); padding-top: 80px; padding-bottom: 80px; }
+.resultados .bloque-texto__titulo { color: var(--superficie); }
+.resultados .bloque-texto__cuerpo { gap: 20px; color: var(--oscuro-texto); }
+
+.nav-casos { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 72px; padding-bottom: 64px; }
+
+/* ============================================================
+   Responsive (el diseño es de 1440px; se adapta hacia abajo)
+   ============================================================ */
+@media (max-width: 1200px) {
+  :root { --pad-x: 64px; }
+  .principios { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  :root { --pad-x: 32px; }
+  .hero { flex-direction: column; align-items: flex-start; padding-top: 64px; }
+  .hero__titular { font-size: 52px; }
+  .especialidades { width: 100%; }
+  .casos__encabezado { flex-direction: column; align-items: flex-start; }
+  .casos__bajada { width: auto; }
+  .grilla { grid-template-columns: 1fr; }
+  .trayectoria__contenido { flex-direction: column; }
+  .trayectoria__intro { width: 100%; }
+  .contacto__titulo { font-size: 44px; }
+  .caso-encabezado__titular { font-size: 48px; }
+  .ficha { grid-template-columns: repeat(2, 1fr); }
+  .imagen-principal__img { height: 360px; }
+  .bloque-texto { flex-direction: column; gap: 20px; }
+  .bloque-texto__titulo { width: auto; }
+  .aporte__columnas { grid-template-columns: 1fr; }
+  .decision { flex-direction: column; align-items: stretch; }
+  .decision__imagen { flex: none; height: 260px; }
+}
+
+@media (max-width: 640px) {
+  :root { --pad-x: 20px; }
+  .nav__enlace { display: none; }
+  .hero__titular { font-size: 40px; letter-spacing: -0.8px; }
+  .hero__bajada { font-size: 18px; }
+  .titulo-seccion { font-size: 36px; }
+  .principios { grid-template-columns: 1fr; }
+  .tarjeta__imagen { height: 220px; }
+  .fila { flex-direction: column; gap: 4px; }
+  .etiqueta { white-space: normal; }
+  .contacto__titulo { font-size: 36px; }
+  .caso-encabezado__titular { font-size: 38px; }
+  .ficha { grid-template-columns: 1fr; }
+  .titulo-40, .bloque-texto__titulo { font-size: 32px; }
+  .nav-casos { flex-direction: column; align-items: stretch; }
+  .nav-casos .btn { white-space: normal; }
+}

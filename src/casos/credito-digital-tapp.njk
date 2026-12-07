@@ -1,0 +1,65 @@
+---
+layout: layouts/caso.njk
+permalink: /casos/credito-digital-tapp/
+title: Crédito Digital TAPP — Catalina Vinet
+description: "Caso: diseño de la experiencia completa de un crédito 100% digital en TAPP."
+
+eyebrow: Caso · Crédito digital
+titular: "Crédito Digital TAPP: pedir un crédito sin pisar una sucursal"
+bajada: "Diseño, implementación y evolución de la experiencia completa: simulación, validaciones, firma electrónica avanzada y contratación."
+
+ficha:
+  - etiqueta: Rol
+    valor: Product Designer
+  - etiqueta: Período
+    valor: 2023 – 2026 (aprox.)
+  - etiqueta: Equipo
+    valor: POs, desarrollo, legal, operaciones, servicio al cliente
+  - etiqueta: Servicios externos
+    valor: MCR, eCert, Quipu, Faico
+
+imagenPrincipal:
+  src: ""
+  alt: "[Imagen principal: flujo de simulación → firma, en 3–4 pantallas móviles]"
+
+contexto:
+  - "Un crédito digital depende de muchos actores: servicios externos que validan identidad, documentos y firma; un área legal que exige textos obligatorios; y una migración tecnológica de Xamarin a React en curso."
+  - "El desafío era que la experiencia siguiera siendo comprensible para la persona que pide el crédito, con todas esas capas detrás."
+
+aporte:
+  yo:
+    - Levantamiento con stakeholders, testeos y análisis de funnels y tickets
+    - Propuestas de flujo, pantallas y UX writing
+    - Alternativas para negociar con legal y desarrollo
+    - QA visual de las interfaces implementadas
+  equipo:
+    - Priorización y alcance de cada iteración con los POs
+    - Aprobación de textos obligatorios con legal
+    - Adaptaciones según las capacidades de React
+    - Intervención del servicio externo que causaba abandono
+
+decisiones:
+  - tema: Reglamento
+    titulo: Un reglamento extenso, presentado por partes
+    descripcion: "Legal pedía mostrar el reglamento completo dentro del flujo. Identifiqué la carga cognitiva y el desplazamiento excesivo, propuse una presentación progresiva y la iteramos con PO, desarrollo y legal, conservando todos los textos obligatorios."
+    imagen: ""
+    imagenAlt: "[Antes / después del reglamento]"
+  - tema: Errores
+    titulo: "~50 errores, pocas pantallas"
+    descripcion: "Un servicio externo devolvía cerca de 50 errores distintos. Usé IA para entenderlos y clasificarlos, y propuse homologar pantallas y mensajes en vez de diseñar una interfaz por error. La propuesta se validó con legal."
+    imagen: ""
+    imagenAlt: "[Mapa de errores agrupados → pantallas homologadas]"
+  - tema: Simulación
+    titulo: Menos pasos para entender el crédito
+    descripcion: "Participé en reducir pasos y textos de la simulación final, para que la persona comprenda qué está contratando antes de firmar."
+    imagen: ""
+    imagenAlt: "[Simulación final: versión anterior vs. simplificada]"
+
+resultados:
+  - "Revisando funnels y tickets detectamos una caída provocada por un servicio externo. Tras intervenirlo se observó una mejora en la conversión. [AGREGAR CIFRA SOLO SI ESTÁ VALIDADA]"
+  - "Cuando el Design System no tenía un componente necesario, como un tooltip, adapté la solución con lo disponible y dejé la necesidad documentada para una próxima iteración."
+
+siguiente:
+  titulo: Tarjetas TAPP
+  url: "#"
+---

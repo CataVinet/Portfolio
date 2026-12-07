@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <header class="nav section">
+    <a href="/" class="nav__logo">{{ site.nombre }}</a>
+    {% if nav == "caso" %}
+      <a class="nav__enlace nav__volver" href="/#casos">← Todos los casos</a>
+    {% else %}
+      <nav class="nav__enlaces" aria-label="Principal">
+        <a class="nav__enlace" href="#casos">Casos</a>
+        <a class="nav__enlace" href="#como-trabajo">Cómo trabajo</a>
+        <a class="nav__enlace" href="#trayectoria">Trayectoria</a>
+        <a class="btn btn--oscuro" href="#contacto">Contacto</a>
+      </nav>
+    {% endif %}
+  </header>
+
+  <main>
+    {{ content | safe }}
+  </main>
+
+</body>
+</html>

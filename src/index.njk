@@ -1,0 +1,91 @@
+---
+layout: layouts/base.njk
+title: Catalina Vinet — Product Designer
+description: Product Designer UX/UI especializada en productos financieros — crédito digital, medios de pago y tarjetas.
+nav: home
+---
+{% from "componentes.njk" import imagen, boton %}
+
+<!-- Hero -->
+<section class="hero section">
+  <div class="hero__presentacion">
+    <p class="eyebrow">Product Designer · UX/UI</p>
+    <h1 class="hero__titular">Diseño productos financieros que se entienden.</h1>
+    <p class="hero__bajada">Más de cinco años diseñando crédito digital, medios de pago y tarjetas en TAPP, Caja Los Andes y Transbank. Diseñadora Industrial de formación: vengo de una larga rama de oficios.</p>
+    <div class="acciones">
+      {{ boton("Ver casos", "#casos") }}
+      {{ boton("Descargar CV", site.cv, "secundario", "download") }}
+    </div>
+  </div>
+  <aside class="especialidades">
+    <p class="meta">Me especializo en</p>
+    <ul>
+      {% for item in home.especialidades %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </aside>
+</section>
+
+<!-- Casos -->
+<section class="casos section" id="casos">
+  <div class="casos__encabezado">
+    <h2 class="titulo-seccion">Casos seleccionados</h2>
+    <p class="casos__bajada">Cada caso separa lo que hice yo de lo que decidimos como equipo.</p>
+  </div>
+  <div class="grilla">
+    {% for caso in casos %}
+    <a class="tarjeta" href="{{ caso.url or '#' }}">
+      {{ imagen(caso.imagen, caso.imagenAlt, "tarjeta__imagen") }}
+      <div class="tarjeta__info">
+        <p class="meta">{{ caso.meta }}</p>
+        <h3 class="tarjeta__titulo">{{ caso.titulo }}</h3>
+        <p class="tarjeta__desc">{{ caso.descripcion }}</p>
+        <span class="tarjeta__cta">Ver caso →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Cómo trabajo -->
+<section class="como-trabajo section" id="como-trabajo">
+  <h2 class="titulo-seccion">Cómo trabajo</h2>
+  <div class="principios">
+    {% for p in home.principios %}
+    <article class="principio">
+      <p class="principio__num">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
+      <h3 class="principio__titulo">{{ p.titulo }}</h3>
+      <p class="principio__desc">{{ p.descripcion }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Trayectoria -->
+<section class="trayectoria section" id="trayectoria">
+  <div class="trayectoria__contenido">
+    <div class="trayectoria__intro">
+      <h2 class="titulo-seccion">Vengo de una larga rama de oficios</h2>
+      <p class="trayectoria__bajada">Antes de los productos digitales diseñé muebles, coordiné producción, dirigí un taller y trabajé en terreno. Esa experiencia me enseñó a priorizar, coordinar personas y resolver con lo que hay.</p>
+    </div>
+    <div class="linea-tiempo">
+      {% for fila in home.trayectoria %}
+      <div class="fila"><p class="fila__periodo">{{ fila.periodo }}</p><p class="fila__detalle">{{ fila.detalle }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="comunidad">
+    {% for etiqueta in home.comunidad %}<span class="etiqueta">{{ etiqueta }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="contacto section" id="contacto">
+  <h2 class="contacto__titulo">¿Conversamos sobre tu producto?</h2>
+  <p class="contacto__bajada">Abierta a roles de Product Designer y proyectos freelance en banca, fintech, seguros y medios de pago. Remoto o híbrido desde Rancagua.</p>
+  <div class="acciones">
+    {{ boton(site.correo or "[TU CORREO]", "mailto:" + site.correo) }}
+    {{ boton("LinkedIn", site.linkedin, "secundario", 'target="_blank" rel="noopener"') }}
+    {{ boton("Descargar CV", site.cv, "secundario", "download") }}
+  </div>
+  <footer class="pie">{{ site.nombreCompleto }} · {{ site.rol }} · {{ site.ciudad }}</footer>
+</section>
