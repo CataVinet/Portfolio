@@ -1,0 +1,25 @@
+---js
+{
+  // Genera una página provisoria por cada caso con "enPreparacion": true en casos.json
+  pagination: {
+    data: "casos",
+    size: 1,
+    alias: "caso",
+    before: (casos) => casos.filter((c) => c.enPreparacion),
+  },
+  layout: "layouts/base.njk",
+  permalink: (data) => data.caso.url,
+  nav: "caso",
+  noindex: true,
+  eleventyComputed: { title: (data) => `${data.caso?.titulo} · Catalina Vinet` },
+}
+---
+{% from "componentes.njk" import boton %}
+
+<section class="caso-encabezado preparacion section">
+  <p class="eyebrow">{{ caso.categoria }}{% if caso.empresa %} · {{ caso.empresa }}{% endif %}</p>
+  <h1 class="caso-encabezado__titular">{{ caso.titulo }}</h1>
+  <p class="caso-encabezado__bajada">{{ caso.descripcion }}</p>
+  <p class="nota">Caso de estudio en preparación.</p>
+  <div>{{ boton("Ver todos los proyectos", "/proyectos/") }}</div>
+</section>

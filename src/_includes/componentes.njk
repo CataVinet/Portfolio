@@ -3,16 +3,53 @@
   Uso: {% from "componentes.njk" import imagen, boton %}
 #}
 
-{# Imagen: si hay archivo lo muestra; si no, deja el placeholder lila del diseño #}
-{% macro imagen(src, alt, clase) %}
+{# Imagen: si hay archivo lo muestra; si no, deja un placeholder identificado #}
+{% macro imagen(src, alt, clase, etiqueta="") %}
   {% if src %}
-    <img class="{{ clase }} imagen" src="{{ src }}" alt="{{ alt }}" loading="lazy">
+    <img class="{{ clase }} imagen" src="{{ src }}" alt="{{ alt }}" loading="lazy" decoding="async">
   {% else %}
-    <div class="placeholder {{ clase }}">{{ alt }}</div>
+    <div class="placeholder {{ clase }}"><span>{{ etiqueta or alt }}</span></div>
   {% endif %}
 {% endmacro %}
 
-{# Botón píldora. tipo: primario | secundario | oscuro #}
+{% macro cheuron() %}<svg class="cheuron" width="9" height="14" aria-hidden="true"><use href="#i-cheuron"/></svg>{% endmacro %}
+
+{% macro asterisco() %}<span class="asterisco" aria-hidden="true"><svg><use href="#i-asterisco"/></svg></span>{% endmacro %}
+
+{# Botón. tipo: primario | secundario | acento. Sin href queda deshabilitado. #}
 {% macro boton(texto, href, tipo="primario", extra="") %}
-  <a class="btn btn--{{ tipo }}" href="{{ href or '#' }}" {{ extra | safe }}>{{ texto }}</a>
+  {% if href %}<a class="btn btn--{{ tipo }}" href="{{ href }}" {{ extra | safe }}>{{ texto }} {{ cheuron() }}</a>
+  {% else %}<a class="btn btn--{{ tipo }}" role="link" aria-disabled="true">{{ texto }} {{ cheuron() }}</a>{% endif %}
+{% endmacro %}
+
+{# Enlace "Ver proyecto": su área cubre toda la tarjeta que lo contiene #}
+{% macro verProyecto(caso) %}
+  <a class="enlace enlace--tarjeta" href="{{ caso.url }}" {% if caso.externo %}target="_blank" rel="noopener"{% endif %} aria-label="Ver proyecto: {{ caso.titulo }}{% if caso.externo %} (abre {{ caso.externo }} en otra pestaña){% endif %}">Ver proyecto {{ cheuron() }}</a>
+{% endmacro %}
+
+{# Textos de una tarjeta de proyecto #}
+{% macro infoProyecto(caso, nivel="h3") %}
+  <div class="proyecto__info">
+    <p class="proyecto__categoria">{{ caso.categoria }}</p>
+    <{{ nivel }} class="proyecto__titulo" id="p-{{ caso.id }}">{{ caso.titulo }}</{{ nivel }}>
+    {% if caso.empresa %}<p class="proyecto__empresa">{{ caso.empresa }}</p>{% endif %}
+    <p class="proyecto__desc">{{ caso.descripcion }}</p>
+    {{ verProyecto(caso) }}
+  </div>
+{% endmacro %}
+
+{# Imágenes de una tarjeta de proyecto; el marco depende de cada caso #}
+{% macro visualProyecto(caso) %}
+  {% set a = caso.imagenes[0] %}{% set b = caso.imagenes[1] %}
+  <div class="proyecto__visual">
+    {% if caso.id == "credito" %}
+      <div class="telefonos">{{ imagen(a.src, a.alt, "telefono", a.etiqueta) }}{{ imagen(b.src, b.alt, "telefono", b.etiqueta) }}</div>
+    {% elif caso.id == "webpay" %}
+      <div class="ventana"><b aria-hidden="true"><i></i><i></i><i></i></b>{{ imagen(a.src, a.alt, "ventana__img", a.etiqueta) }}</div>
+    {% elif caso.id == "mercadito" %}
+      <div class="dispositivos"><div class="ventana"><b aria-hidden="true"><i></i><i></i><i></i></b>{{ imagen(a.src, a.alt, "ventana__img", a.etiqueta) }}</div>{{ imagen(b.src, b.alt, "telefono", b.etiqueta) }}</div>
+    {% else %}
+      {{ imagen(a.src, a.alt, "lamina lamina--" + caso.id, a.etiqueta) }}
+    {% endif %}
+  </div>
 {% endmacro %}
