@@ -122,7 +122,7 @@ siguiente:
   <div class="comparacion">
     <ul class="comparacion__pantallas" aria-label="Pantallas completas del simulador, de 2023 a 2026">
       {% for e in evolucion %}
-      <li><img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="Pantalla completa del simulador" loading="lazy" decoding="async"> <span>{{ e.fecha }}</span></li>
+      <li><span>{{ e.fecha }}</span> <img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="Pantalla completa del simulador" loading="lazy" decoding="async"></li>
       {% endfor %}
     </ul>
     <button class="enlace comparacion__abrir" type="button" aria-haspopup="dialog" data-visor="visor-simulador">Ampliar comparación {{ cheuron() }}</button>
@@ -138,8 +138,8 @@ siguiente:
     <div class="visor__pantallas" tabindex="0" role="region" aria-label="Pantallas del simulador">
       {% for e in evolucion %}
       <figure>
-        <img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="{{ e.alt }}" loading="lazy" decoding="async">
         <figcaption>{{ e.fecha }}</figcaption>
+        <img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="{{ e.alt }}" loading="lazy" decoding="async">
       </figure>
       {% endfor %}
     </div>
