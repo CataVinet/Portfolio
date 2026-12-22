@@ -497,7 +497,7 @@ main:focus { outline: none; }
 /* 04 · Resultado */
 .resultado { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espacio-32) clamp(var(--espacio-32), 5.6vw, var(--espacio-80)); background: var(--acento); }
 .resultado p { display: flex; flex-direction: column; gap: var(--espacio-16); max-width: 620px; font-size: 20px; line-height: 1.5; }
-.resultado strong { font: 700 clamp(88px, 13.3vw, 192px)/.9 var(--font-display); letter-spacing: -.05em; }
+.resultado strong { font: 800 clamp(64px, 10.3vw, 148px)/.88 var(--font-display); letter-spacing: -.05em; }
 
 .nav-casos { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-16); padding-top: var(--espacio-80); padding-bottom: var(--espacio-80); }
 
