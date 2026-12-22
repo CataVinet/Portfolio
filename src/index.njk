@@ -40,8 +40,7 @@ nav: home
   <div class="recorrido__texto">
     <h2 class="titulo-seccion" id="t-recorrido">Mi recorrido</h2>
     {% for p in home.recorrido %}<p>{{ p }}</p>{% endfor %}
-    {{ boton("Ver currículum", site.cv, "acento", true) }}
-    {% if not site.cv %}<p class="nota">PDF pendiente de incorporar.</p>{% endif %}
+    {% if site.cv %}{{ boton("Ver currículum", site.cv, "acento", true) }}{% endif %}
   </div>
   <ol class="linea" role="list" aria-label="Línea de tiempo de mi trayectoria">
     {% for h in home.trayectoria %}<li{% if h.empresa %} class="linea__empresa"{% endif %}><b>{{ h.hito }}</b> <span>{{ h.detalle }}</span></li>

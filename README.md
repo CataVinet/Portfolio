@@ -30,8 +30,9 @@ npm run build    # genera el sitio final en _site/
 
 En `site.json`, `telefono` va en formato internacional y solo con dígitos (se usa en
 WhatsApp y en la llamada) y `telefonoVisible` es el texto que se lee en el footer.
-Un campo vacío deja su acción deshabilitada. "Copiar correo" usa el mismo `correo`. Para activar "Ver currículum", guarda el
-PDF en `src/img/` y pon su ruta en `cv`, por ejemplo `"cv": "/img/cv-catalina-vinet.pdf"`.
+"Copiar correo" usa el mismo `correo`. Mientras `cv` esté vacío, "Ver currículum" no se muestra.
+Para activarlo, guarda el PDF en `src/img/` y pon su ruta en `cv`, por ejemplo
+`"cv": "/img/cv-catalina-vinet.pdf"`. El botón abre el PDF directamente.
 
 ### Agregar imágenes
 

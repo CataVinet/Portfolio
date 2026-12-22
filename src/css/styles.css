@@ -312,7 +312,6 @@ main:focus { outline: none; }
 }
 .recorrido__texto { display: grid; gap: 20px; justify-items: start; max-width: 688px; }
 .recorrido__texto h2 + p { font: 600 clamp(17px, 2.6vw, 20px)/1.5 var(--font-body); }
-.recorrido .nota { margin-top: -8px; color: var(--oscuro-texto); }
 .linea { padding: 0; list-style: none; }
 .linea li {
   position: relative;

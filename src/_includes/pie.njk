@@ -3,10 +3,10 @@
   {% if nav != "home" %}
   <div class="pie__cierre section">
     <div>
-      <h2 class="pie__titulo">¿Conversamos? {{ asterisco() }}</h2>
+      <h2 class="pie__titulo">Conversemos {{ asterisco() }}</h2>
       <div class="pie__acciones">
         {{ boton("Contactar", "/#contacto", "acento") }}
-        {{ boton("Ver currículum", site.cv, "secundario", true) }}
+        {% if site.cv %}{{ boton("Ver currículum", site.cv, "secundario", true) }}{% endif %}
       </div>
     </div>
   </div>
