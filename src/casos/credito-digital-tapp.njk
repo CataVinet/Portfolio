@@ -47,10 +47,11 @@ evolucion:
   - fecha: Mayo de 2026
     texto: Durante la migración de Xamarin a React, adapté la interfaz al nuevo sistema de diseño e incorporé la autorización REDEC para que Caja Los Andes pudiera consultar información financiera en la CMF.
     datos: [Autorización REDEC]
+    cambio: De 5 a 4 pasos
     suma: true
     img: simulador-2026
     alto: 1760
-    alt: "Simulador de mayo de 2026: monto, cuotas y tipo de contrato siguen primero; el seguro de cesantía y la autorización REDEC quedan en tarjetas separadas, cada una con un ícono de información."
+    alt: "Simulador de mayo de 2026: la barra indica «Paso 1 de 4»; monto, cuotas y tipo de contrato siguen primero; el seguro de cesantía y la autorización REDEC quedan en tarjetas separadas, cada una con un ícono de información."
 
 siguiente:
   titulo: Postcrédito 3R
@@ -109,8 +110,8 @@ siguiente:
     <li>
       <h3 class="titulo-bloque">{{ e.fecha }}</h3>
       <p>{{ e.texto }}</p>
-      <ul class="evolucion__datos" aria-label="{{ 'Se suma' if e.suma else 'Punto de partida' }}">
-        {% for d in e.datos %}<li>{% if e.suma %}<span aria-hidden="true">+ </span>{% endif %}{{ d }}</li>{% endfor %}
+      <ul class="evolucion__datos" aria-label="{{ 'Cambios' if e.suma else 'Punto de partida' }}">
+        {% for d in e.datos %}<li>{% if e.suma %}<span aria-hidden="true">+ </span>{% endif %}{{ d }}</li>{% endfor %}{% if e.cambio %}<li>{{ e.cambio }}</li>{% endif %}
       </ul>
       {{ captura(e.img, e.alt, e.alto) }}
     </li>
