@@ -1,0 +1,19 @@
+{# Footer único del sitio. Las páginas interiores llevan el cierre hacia contacto; la Home ya termina en contacto. #}
+<footer class="pie">
+  {% if nav != "home" %}
+  <div class="pie__cierre section">
+    <div>
+      <h2 class="pie__titulo">¿Conversamos? {{ asterisco() }}</h2>
+      <div class="pie__acciones">
+        {{ boton("Contactar", "/#contacto", "acento") }}
+        {{ boton("Ver currículum", site.cv, "secundario", true) }}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="pie__fila section">
+    <b>{{ site.nombre }}</b>
+    {% if site.telefono %}<a href="tel:+{{ site.telefono }}" aria-label="Llamar al {{ site.telefonoVisible }}">{{ site.telefonoVisible }}</a>{% endif %}
+    <p>© <span data-anio>{{ anio }}</span></p>
+  </div>
+</footer>

@@ -23,14 +23,14 @@ nav: caso
 </section>
 
 <section class="bloque-texto section">
-  <h2 class="bloque-texto__titulo">Contexto</h2>
+  <h2 class="titulo-caso bloque-texto__titulo">Contexto</h2>
   <div class="bloque-texto__cuerpo">
     {% for parrafo in contexto %}<p>{{ parrafo }}</p>{% endfor %}
   </div>
 </section>
 
 <section class="aporte section">
-  <h2 class="titulo-40">Mi aporte y el del equipo</h2>
+  <h2 class="titulo-caso">Mi aporte y el del equipo</h2>
   <div class="aporte__columnas">
     <div class="aporte__col">
       <h3>Lo que hice yo</h3>
@@ -44,7 +44,7 @@ nav: caso
 </section>
 
 <section class="decisiones section">
-  <h2 class="titulo-40">Decisiones clave</h2>
+  <h2 class="titulo-caso">Decisiones clave</h2>
   {% for d in decisiones %}
   <article class="decision">
     <div class="decision__texto">
@@ -58,7 +58,7 @@ nav: caso
 </section>
 
 <section class="bloque-texto resultados section">
-  <h2 class="bloque-texto__titulo">Resultados y aprendizajes</h2>
+  <h2 class="titulo-caso bloque-texto__titulo">Resultados y aprendizajes</h2>
   <div class="bloque-texto__cuerpo">
     {% for parrafo in resultados %}<p>{{ parrafo }}</p>{% endfor %}
   </div>

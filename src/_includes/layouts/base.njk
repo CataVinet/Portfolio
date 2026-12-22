@@ -1,4 +1,4 @@
-{%- from "componentes.njk" import asterisco -%}
+{%- from "componentes.njk" import asterisco, boton -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -39,12 +39,6 @@
     {{ content | safe }}
   </main>
 
-  <footer class="pie">
-    <div class="pie__fila section">
-      <b>{{ site.nombre }}</b>
-      {% if site.telefono %}<a href="tel:+{{ site.telefono }}" aria-label="Llamar al {{ site.telefonoVisible }}">{{ site.telefonoVisible }}</a>{% endif %}
-      <p>© <span data-anio>{{ anio }}</span></p>
-    </div>
-  </footer>
+  {% include "pie.njk" %}
 </body>
 </html>
