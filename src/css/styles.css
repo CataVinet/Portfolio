@@ -305,7 +305,7 @@ main:focus { outline: none; }
   gap: var(--salto) clamp(24px, 4vw, 64px);
   padding-bottom: calc(var(--franja) + var(--salto));
 }
-.enfoque h2 { grid-row: span 2; font: 700 clamp(40px, 5vw, 72px)/1.02 var(--font-display); letter-spacing: -.04em; }
+.enfoque h2 { grid-row: span 2; font: 700 clamp(40px, 4.6vw, 66px)/1.02 var(--font-display); letter-spacing: -.04em; }
 .enfoque__bloque { display: grid; gap: 12px; align-content: start; }
 .enfoque__bloque:nth-of-type(even) { transform: translateY(var(--salto)); }
 .icono { width: 64px; height: 64px; margin-bottom: 8px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; }
