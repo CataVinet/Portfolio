@@ -57,13 +57,13 @@ siguiente:
   titulo: Postcrédito 3R
   url: /casos/postcredito-3r/
 ---
-{% from "componentes.njk" import captura, cheuron %}
+{% from "componentes.njk" import captura, dispositivo, cheuron %}
 
 <div class="section">
   <div class="caso-portada">
-    {{ captura("simulador-2026", "Paso 1 de 4 en TAPP: la persona simula su crédito con el monto, las cuotas y el tipo de contrato.", 1760, false) }}
-    {{ captura("resultado", "Paso 2 de 4: elige entre opciones de cuota que se comparan una al lado de la otra.", 1000, false) }}
-    {{ captura("clave", "Para enviar la solicitud, ingresa su clave de autorización.", 900, false) }}
+    {{ dispositivo("credito-tapp/portada-1-simulacion", "Paso 1 de 4 en TAPP: la persona simula su crédito con el monto, las cuotas y el tipo de contrato.") }}
+    {{ dispositivo("credito-tapp/portada-2-comparacion", "Paso 2 de 4: compara su simulación con otras alternativas de cuotas y elige una.") }}
+    {{ dispositivo("credito-tapp/portada-3-resumen", "Paso 3 de 4: revisa el resumen del crédito, con la cuota, el monto y la forma de pago.") }}
   </div>
 </div>
 

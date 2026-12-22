@@ -445,15 +445,20 @@ main:focus { outline: none; }
 /* Capturas de producto: conservan su geometría; el borde las separa del fondo */
 .captura { display: block; width: 100%; height: auto; border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); }
 
-/* Portada: tres momentos del recorrido, de la simulación al envío */
+/* Marco de celular: geometría propia del dispositivo, no hereda los radios de la interfaz */
+.dispositivo { --marco: 6px; box-sizing: border-box; overflow: hidden; border: var(--marco) solid var(--texto); border-radius: 38px; background: var(--texto); }
+.dispositivo img { display: block; width: 100%; height: auto; }
+
+/* Portada: simulación, comparación y resumen en escalera descendente, cortados por abajo */
 .caso-portada {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-evenly; align-items: start;
-  gap: var(--espacio-24); height: min(37.5vw, 540px); padding-inline: var(--espacio-24); overflow: hidden;
+  --alto: min(37.5vw, 540px);
+  display: flex; justify-content: space-evenly; align-items: flex-end; height: var(--alto); overflow: hidden;
   border-radius: var(--radio-tarjeta); background: var(--acento);
 }
-.caso-portada .captura { margin-top: 13%; border: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
-.caso-portada .captura:nth-child(2) { margin-top: 48%; }
-.caso-portada .captura:nth-child(3) { margin-top: 83%; }
+.caso-portada .dispositivo { flex: none; width: calc(var(--alto) * .5444); border-bottom: 0; border-radius: calc(var(--alto) * .07) calc(var(--alto) * .07) 0 0; }
+.caso-portada img { aspect-ratio: 375 / 664; object-fit: cover; object-position: top; }
+.caso-portada .dispositivo:nth-child(2) img { aspect-ratio: 375 / 549; }
+.caso-portada .dispositivo:nth-child(3) img { aspect-ratio: 375 / 434; }
 
 .desafio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espacio-32) clamp(var(--espacio-32), 5.6vw, var(--espacio-80)); margin-top: var(--franja); background: var(--texto); color: var(--sobre-oscuro); }
 .desafio h2 { color: var(--acento); }
@@ -543,6 +548,7 @@ html:has(.visor[open]) { overflow: hidden; }
 }
 
 @media (max-width: 900px) {
+  .dispositivo { --marco: 5px; }
   .proyecto--credito { grid-column: span 12; grid-row: auto; }
   .proyecto--postcredito, .proyecto--webpay { grid-column: span 6; }
   .proyecto--mercadito { grid-template-columns: 1fr; }
@@ -598,8 +604,12 @@ html:has(.visor[open]) { overflow: hidden; }
   .solo-amplio { display: none; }
   .solo-movil { display: inline; }
   .nav-casos { flex-direction: column; align-items: stretch; }
-  .caso-portada { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espacio-16); height: 64vw; padding-inline: var(--espacio-16); }
-  .caso-portada .captura:nth-child(3) { display: none; }
+  /* En mobile los celulares crecen y se superponen: de cada uno queda a la vista el paso y su título */
+  .caso-portada { --ancho: min(55.5vw, 240px); display: grid; align-items: start; justify-content: stretch; height: calc(var(--ancho) * 2.15); }
+  .caso-portada .dispositivo { grid-area: 1 / 1; width: var(--ancho); margin: calc(var(--ancho) * .1) 0 0 calc((100% - var(--ancho)) * .12); border-radius: calc(var(--ancho) * .13) calc(var(--ancho) * .13) 0 0; }
+  .caso-portada .dispositivo:nth-child(2) { margin: calc(var(--ancho) * .62) 0 0 calc((100% - var(--ancho)) * .5); }
+  .caso-portada .dispositivo:nth-child(3) { margin: calc(var(--ancho) * 1.14) 0 0 calc((100% - var(--ancho)) * .88); }
+  .caso-portada .dispositivo:nth-child(n) img { aspect-ratio: auto; }
   .respuestas > li { grid-template-columns: 1fr; grid-template-rows: none; }
   .respuestas .captura { grid-column: 1; grid-row: auto; justify-self: start; max-width: 300px; margin: var(--espacio-12) 0 0; }
   .evolucion { grid-template-columns: 1fr; row-gap: var(--espacio-32); }

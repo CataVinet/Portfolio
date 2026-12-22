@@ -56,3 +56,6 @@
 
 {# Captura real de un caso (750 px de ancho = 375 a 2x). Declara su tamaño para que la página no salte al cargar. #}
 {% macro captura(nombre, alt, alto, diferida=true) %}<img class="captura" src="/img/casos/credito-tapp/{{ nombre }}.webp" alt="{{ alt }}" width="750" height="{{ alto }}"{% if diferida %} loading="lazy"{% endif %} decoding="async">{% endmacro %}
+
+{# Pantalla dentro de un marco de celular; la imagen mide 750 × 1624 #}
+{% macro dispositivo(ruta, alt) %}<div class="dispositivo"><img src="/img/casos/{{ ruta }}.webp" alt="{{ alt }}" width="750" height="1624" decoding="async"></div>{% endmacro %}
