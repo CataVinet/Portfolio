@@ -463,6 +463,7 @@ main:focus { outline: none; }
 .caso-seccion--suave { background: var(--fondo-suave); }
 .caso-seccion__intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espacio-24) clamp(var(--espacio-32), 5.6vw, var(--espacio-80)); }
 .caso-seccion__texto { display: flex; flex-direction: column; gap: var(--espacio-20); max-width: 680px; }
+.caso-cifra { display: flex; flex-direction: column; gap: var(--espacio-12); margin-top: var(--espacio-48); font: 600 var(--t-bloque)/1.25 var(--font-body); letter-spacing: -.01em; }
 .caso-destacado { margin-block: var(--espacio-12); padding-left: var(--espacio-24); border-left: 4px solid var(--acento); font: 600 var(--t-bloque)/1.35 var(--font-body); letter-spacing: -.01em; }
 
 /* 01 · Tres respuestas */
@@ -482,22 +483,14 @@ main:focus { outline: none; }
 .evolucion .captura { margin-top: var(--espacio-12); }
 
 /* 03 · Una etapa, tres canales */
-.canales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr); grid-template-rows: auto 1fr; gap: var(--espacio-32) var(--espacio-24); margin-top: var(--espacio-64); }
+.canales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 3fr); gap: var(--espacio-32) var(--espacio-24); margin-top: var(--espacio-64); }
 .canal { display: flex; flex-direction: column; gap: var(--espacio-16); margin: 0; }
-.canal:not(.canal--web) { grid-row: 1 / 3; }
 .canal .enlace { align-self: flex-start; }
-.homologacion { grid-column: 3; align-self: start; width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; text-align: left; }
-.homologacion caption { padding-bottom: var(--espacio-12); text-align: left; }
-.homologacion th, .homologacion td { padding: var(--espacio-12) var(--espacio-12) var(--espacio-12) 0; border-top: 1px solid var(--concreto); vertical-align: top; }
-.homologacion thead th { border-top: 2px solid var(--texto); }
-.homologacion th { font-weight: 600; }
-.homologacion thead th { width: 29%; }
-.homologacion thead th:first-child { width: 13%; }
 
 /* 04 · Resultado */
 .resultado { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espacio-32) clamp(var(--espacio-32), 5.6vw, var(--espacio-80)); background: var(--acento); }
 .resultado p { display: flex; flex-direction: column; gap: var(--espacio-16); max-width: 620px; font-size: 20px; line-height: 1.5; }
-.resultado strong { font: 800 clamp(64px, 10.3vw, 148px)/.88 var(--font-display); letter-spacing: -.05em; }
+.cifra { font: 800 clamp(64px, 10.3vw, 148px)/.88 var(--font-display); letter-spacing: -.05em; }
 
 .nav-casos { display: flex; align-items: center; justify-content: space-between; gap: var(--espacio-16); padding-top: var(--espacio-80); padding-bottom: var(--espacio-80); }
 
@@ -523,9 +516,8 @@ main:focus { outline: none; }
   .evolucion > li::before { left: 7px; top: 8px; width: 2px; height: 100%; }
   .evolucion > li::after { top: 8px; }
   .evolucion .captura { grid-column: 2; grid-row: 1 / 4; margin-top: 0; }
-  .canales { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; margin-top: var(--espacio-40); }
-  .canal:not(.canal--web) { grid-row: auto; }
-  .canal--web, .homologacion { grid-column: 1 / -1; }
+  .canales { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--espacio-40); }
+  .canal--web { grid-column: 1 / -1; }
 }
 
 @media (max-width: 900px) {
@@ -590,13 +582,6 @@ main:focus { outline: none; }
   .respuestas .captura, .evolucion .captura { grid-column: 1; grid-row: auto; justify-self: start; max-width: 300px; margin: var(--espacio-12) 0 0; }
   .canales { grid-template-columns: 1fr; }
   .canal:not(.canal--web) .captura { max-width: 300px; }
-  /* La tabla se lee como una lista por decisión */
-  .homologacion, .homologacion caption, .homologacion tbody, .homologacion tr, .homologacion tbody th, .homologacion td { display: block; }
-  .homologacion thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .homologacion tr { padding-block: var(--espacio-12); border-top: 1px solid var(--concreto); }
-  .homologacion tbody th, .homologacion td { padding: var(--espacio-4) 0; border: 0; }
-  .homologacion tbody th { font-size: 17px; }
-  .homologacion td::before { content: attr(data-canal) ": "; font-weight: 600; }
 }
 
 @media (max-width: 560px) {

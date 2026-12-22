@@ -13,11 +13,11 @@ respuestas:
   - titulo: Volver a simular
     texto: Si la cuota superaba la capacidad de pago, la persona podía ajustar el monto y probar otra combinación de cuotas.
     img: volver-a-simular
-    alt: "Pantalla «Ajusta el valor de tu cuota»: explica que la cuota supera la capacidad de pago, propone pedir un monto menor o más cuotas y ofrece un único botón, «Volver a simular»."
+    alt: "Pantalla «Ajusta el valor de tu cuota»: explica que la cuota supera la capacidad de pago, propone pedir un monto menor o más cuotas y ofrece un único botón, «Volver a simular», que lleva al simulador."
   - titulo: Reintentar
     texto: Si un servicio dejaba de responder, la persona podía volver a intentarlo o cancelar.
     img: reintentar
-    alt: "Pantalla «No pudimos completar tu solicitud»: avisa de un problema de conexión y ofrece dos salidas, «Volver a intentar» como acción principal y «Cancelar» como secundaria."
+    alt: "Pantalla «No pudimos completar tu solicitud»: avisa de un problema de conexión y ofrece dos salidas, «Volver a intentar», que lleva al simulador, como acción principal y «Cancelar» como secundaria."
   - titulo: Esperar
     texto: Si ya había una solicitud en curso en una sucursal, la app explicaba por qué no se podía iniciar otra en ese momento.
     img: esperar
@@ -52,13 +52,6 @@ evolucion:
     alto: 1760
     alt: "Simulador de mayo de 2026: monto, cuotas y tipo de contrato siguen primero; el seguro de cesantía y la autorización REDEC quedan en tarjetas separadas, cada una con un ícono de información."
 
-decisiones:
-  - [Monto, "¿Cuánto dinero necesitas?", Monto a simular, Monto a simular]
-  - [Cuotas, "¿En cuántas cuotas quieres pagar?", Número de cuotas, Número de cuotas]
-  - [Contrato, "¿Cuál es tu tipo de contrato?", Tipo de contrato, Tipo de contrato]
-  - [Seguro, Seguro de cesantía, Seguro de cesantía, Seguro de cesantía]
-  - [REDEC, Autorización REDEC, Autorizo consultar mi información financiera registrada en REDEC, Autorizo consultar mi información financiera registrada en REDEC]
-
 siguiente:
   titulo: Postcrédito 3R
   url: /casos/postcredito-3r/
@@ -67,9 +60,9 @@ siguiente:
 
 <div class="section">
   <div class="caso-portada">
-    {{ captura("simulador-2026", "Primer paso en TAPP: la persona simula su crédito con el monto, las cuotas y el tipo de contrato.", 1760, false) }}
-    {{ captura("resultado", "Segundo paso: elige entre opciones de cuota que se comparan una al lado de la otra.", 1000, false) }}
-    {{ captura("clave", "Paso final: ingresa su clave de autorización para enviar la solicitud.", 900, false) }}
+    {{ captura("portada-paso-1", "Paso 1 de 4 en TAPP: la persona simula su crédito con el monto, las cuotas y el tipo de contrato.", 1760, false) }}
+    {{ captura("resultado", "Paso 2 de 4: elige entre opciones de cuota que se comparan una al lado de la otra.", 1000, false) }}
+    {{ captura("clave", "Para enviar la solicitud, ingresa su clave de autorización.", 900, false) }}
   </div>
 </div>
 
@@ -83,7 +76,10 @@ siguiente:
 
 <section class="caso-seccion section franja" aria-labelledby="detenida">
   <div class="caso-seccion__intro">
-    <h2 class="titulo-caso" id="detenida"><span>01.</span> ¿Qué pasa cuando la solicitud se detiene?</h2>
+    <div>
+      <h2 class="titulo-caso" id="detenida"><span>01.</span> ¿Qué pasa cuando la solicitud se detiene?</h2>
+      <p class="caso-cifra"><strong class="cifra">60</strong> errores y validaciones analizados</p>
+    </div>
     <div class="caso-seccion__texto">
       <p>Con apoyo de IA, analicé 60 errores y validaciones del proceso. Para agruparlos, me guié por una pregunta que podía responder desde la perspectiva de quien solicitaba el crédito.</p>
       <p class="caso-destacado">¿Qué puedo hacer ahora?</p>
@@ -147,21 +143,12 @@ siguiente:
       </picture>
       <a class="enlace" href="/img/casos/credito-tapp/canal-web.webp">Ampliar captura {{ cheuron() }}</a>
     </figure>
-    <table class="homologacion" role="table">
-      <caption class="titulo-bloque">Las mismas decisiones en cada canal</caption>
-      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Decisión</th><th role="columnheader" scope="col">TAPP</th><th role="columnheader" scope="col">App Caja Los Andes</th><th role="columnheader" scope="col">Sucursal Virtual</th></tr></thead>
-      <tbody role="rowgroup">
-        {% for d in decisiones %}
-        <tr role="row"><th role="rowheader" scope="row">{{ d[0] }}</th><td role="cell" data-canal="TAPP">{{ d[1] }}</td><td role="cell" data-canal="App Caja Los Andes">{{ d[2] }}</td><td role="cell" data-canal="Sucursal Virtual">{{ d[3] }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
   </div>
 </section>
 
 <section class="resultado section franja" aria-labelledby="resultados">
   <h2 class="titulo-caso" id="resultados"><span>04.</span> Resultados del producto</h2>
-  <p><strong>15 %</strong> <span>de participación promedio del crédito digital en las colocaciones de Caja Los Andes entre noviembre de 2025 y marzo de 2026.</span></p>
+  <p><strong class="cifra">15 %</strong> <span>de participación promedio del crédito digital en las colocaciones de Caja Los Andes entre noviembre de 2025 y marzo de 2026.</span></p>
 </section>
 
 <section class="caso-seccion section franja" aria-labelledby="aprendi">
