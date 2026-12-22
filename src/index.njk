@@ -1,91 +1,98 @@
 ---
 layout: layouts/base.njk
-title: Catalina Vinet — Product Designer
-description: Product Designer UX/UI especializada en productos financieros — crédito digital, medios de pago y tarjetas.
+title: Catalina Vinet · UX/UI & Product Designer
+description: Portafolio de Catalina Vinet, diseñadora UX/UI con más de cinco años de experiencia en productos digitales, principalmente en fintech y servicios financieros.
 nav: home
 ---
-{% from "componentes.njk" import imagen, boton %}
+{% from "componentes.njk" import imagen, boton, asterisco, infoProyecto, visualProyecto %}
 
 <!-- Hero -->
-<section class="hero section">
-  <div class="hero__presentacion">
-    <p class="eyebrow">Product Designer · UX/UI</p>
-    <h1 class="hero__titular">Diseño productos financieros que se entienden.</h1>
-    <p class="hero__bajada">Más de cinco años diseñando crédito digital, medios de pago y tarjetas en TAPP, Caja Los Andes y Transbank. Diseñadora Industrial de formación: vengo de una larga rama de oficios.</p>
-    <div class="acciones">
-      {{ boton("Ver casos", "#casos") }}
-      {{ boton("Descargar CV", site.cv, "secundario", "download") }}
+<section class="hero section" id="inicio" aria-labelledby="t-hero">
+  <div class="hero__textos">
+    <div class="hero__identidad">
+      <p class="hero__rol">{{ site.rol }}</p>
+      <h1 class="nombre" id="t-hero"><span class="nombre__1">Catalina</span> <span class="nombre__2"><b>Vinet</b>{{ asterisco() }}</span></h1>
+    </div>
+    <div class="hero__presentacion">
+      <p class="hero__titular"><span>Entender lo complejo.</span> <span>Diseñar lo simple.</span></p>
+      <div class="hero__bio">{% for p in home.presentacion %}<p>{{ p }}</p>{% endfor %}</div>
+      {{ boton("Conoce mi trabajo", "#proyectos") }}
     </div>
   </div>
-  <aside class="especialidades">
-    <p class="meta">Me especializo en</p>
-    <ul>
-      {% for item in home.especialidades %}<li>{{ item }}</li>{% endfor %}
-    </ul>
-  </aside>
+  <div class="retrato">{{ imagen(home.retrato.src, home.retrato.alt, "retrato__img", home.retrato.etiqueta) }}</div>
 </section>
 
-<!-- Casos -->
-<section class="casos section" id="casos">
-  <div class="casos__encabezado">
-    <h2 class="titulo-seccion">Casos seleccionados</h2>
-    <p class="casos__bajada">Cada caso separa lo que hice yo de lo que decidimos como equipo.</p>
+<!-- Proyectos destacados -->
+<section class="destacados franja section" id="proyectos" aria-labelledby="t-proyectos">
+  <h2 class="titulo-seccion" id="t-proyectos">Proyectos destacados</h2>
+  <div class="bento">
+    {% for caso in casos %}{% if caso.destacado %}
+    <article class="proyecto proyecto--{{ caso.id }}" aria-labelledby="p-{{ caso.id }}">
+      {{ visualProyecto(caso) }}
+      {{ infoProyecto(caso) }}
+    </article>
+    {% endif %}{% endfor %}
   </div>
-  <div class="grilla">
-    {% for caso in casos %}
-    <a class="tarjeta" href="{{ caso.url or '#' }}">
-      {{ imagen(caso.imagen, caso.imagenAlt, "tarjeta__imagen") }}
-      <div class="tarjeta__info">
-        <p class="meta">{{ caso.meta }}</p>
-        <h3 class="tarjeta__titulo">{{ caso.titulo }}</h3>
-        <p class="tarjeta__desc">{{ caso.descripcion }}</p>
-        <span class="tarjeta__cta">Ver caso →</span>
-      </div>
-    </a>
+</section>
+
+<!-- Mi recorrido -->
+<section class="recorrido franja section" id="sobre-mi" aria-labelledby="t-recorrido">
+  <div class="recorrido__texto">
+    <h2 class="titulo-seccion" id="t-recorrido">Mi recorrido</h2>
+    {% for p in home.recorrido %}<p>{{ p }}</p>{% endfor %}
+    {% if site.cv %}{{ boton("Ver currículum", site.cv, "acento", true) }}{% endif %}
+  </div>
+  <ol class="linea" role="list" aria-label="Línea de tiempo de mi trayectoria">
+    {% for h in home.trayectoria %}<li{% if h.empresa %} class="linea__empresa"{% endif %}><b>{{ h.hito }}</b> <span>{{ h.detalle }}</span></li>
     {% endfor %}
-  </div>
+  </ol>
 </section>
 
-<!-- Cómo trabajo -->
-<section class="como-trabajo section" id="como-trabajo">
-  <h2 class="titulo-seccion">Cómo trabajo</h2>
-  <div class="principios">
-    {% for p in home.principios %}
-    <article class="principio">
-      <p class="principio__num">{{ "0" if loop.index < 10 }}{{ loop.index }}</p>
-      <h3 class="principio__titulo">{{ p.titulo }}</h3>
-      <p class="principio__desc">{{ p.descripcion }}</p>
+<!-- Mi enfoque -->
+<section class="enfoque franja section" aria-labelledby="t-enfoque">
+  <h2 id="t-enfoque">Mi enfoque</h2>
+  {% for e in home.enfoque %}
+  <div class="enfoque__bloque">
+    <svg class="icono" aria-hidden="true"><use href="#i-{{ e.icono }}"/></svg>
+    <h3 class="titulo-bloque">{{ e.titulo }}</h3>
+    <p>{{ e.descripcion }}</p>
+  </div>
+  {% endfor %}
+</section>
+
+<!-- Compartir y seguir aprendiendo -->
+<section class="compartir franja section" aria-labelledby="t-compartir">
+  <h2 class="titulo-seccion" id="t-compartir">Compartir y seguir aprendiendo</h2>
+  <div class="compartir__tarjetas">
+    {% for c in home.compartir %}
+    <article>
+      {% if c.flujo and not c.imagen.src %}
+      <ol class="compartir__img flujo" role="list" aria-label="Proceso real de diseño apoyado por IA">
+        {% for f in c.flujo %}<li{% if f.ia %} class="flujo__ia"{% endif %}>{{ f.paso }} <small>{{ f.detalle }}</small></li>{% endfor %}
+      </ol>
+      {% else %}{{ imagen(c.imagen.src, c.imagen.alt, "compartir__img", c.imagen.etiqueta, c.imagen.etiquetaCorta) }}{% endif %}
+      <h3 class="titulo-bloque">{{ c.titulo }}</h3>
+      <p>{{ c.descripcion }}</p>
     </article>
     {% endfor %}
   </div>
 </section>
 
-<!-- Trayectoria -->
-<section class="trayectoria section" id="trayectoria">
-  <div class="trayectoria__contenido">
-    <div class="trayectoria__intro">
-      <h2 class="titulo-seccion">Vengo de una larga rama de oficios</h2>
-      <p class="trayectoria__bajada">Antes de los productos digitales diseñé muebles, coordiné producción, dirigí un taller y trabajé en terreno. Esa experiencia me enseñó a priorizar, coordinar personas y resolver con lo que hay.</p>
-    </div>
-    <div class="linea-tiempo">
-      {% for fila in home.trayectoria %}
-      <div class="fila"><p class="fila__periodo">{{ fila.periodo }}</p><p class="fila__detalle">{{ fila.detalle }}</p></div>
-      {% endfor %}
-    </div>
-  </div>
-  <div class="comunidad">
-    {% for etiqueta in home.comunidad %}<span class="etiqueta">{{ etiqueta }}</span>{% endfor %}
-  </div>
-</section>
-
 <!-- Contacto -->
-<section class="contacto section" id="contacto">
-  <h2 class="contacto__titulo">¿Conversamos sobre tu producto?</h2>
-  <p class="contacto__bajada">Abierta a roles de Product Designer y proyectos freelance en banca, fintech, seguros y medios de pago. Remoto o híbrido desde Rancagua.</p>
-  <div class="acciones">
-    {{ boton(site.correo or "[TU CORREO]", "mailto:" + site.correo) }}
-    {{ boton("LinkedIn", site.linkedin, "secundario", 'target="_blank" rel="noopener"') }}
-    {{ boton("Descargar CV", site.cv, "secundario", "download") }}
+<section class="contacto franja section" id="contacto" aria-labelledby="t-contacto">
+  <h2 class="contacto__titulo" id="t-contacto">Conversemos {{ asterisco() }}</h2>
+  <div class="contacto__acciones">
+    <a class="correo" {% if site.correo %}href="mailto:{{ site.correo }}?subject={{ site.asuntoCorreo | urlencode }}"{% else %}role="link" aria-disabled="true"{% endif %}>
+      <span><b>Correo</b> <span class="correo__dir">{{ site.correo or "Pendiente de completar" }}</span></span>
+      <svg class="cheuron" width="14" height="22" aria-hidden="true"><use href="#i-cheuron"/></svg>
+    </a>
+    {% if site.correo %}
+    <div class="copiar">
+      <button class="copiar__boton" type="button" data-copiar="{{ site.correo }}"><span>Copiar correo</span><svg width="22" height="22" aria-hidden="true"><use href="#i-copiar"/></svg></button>
+      <p class="copiar__estado" role="status"></p>
+    </div>
+    {% endif %}
+    {{ boton("WhatsApp", ("https://wa.me/" + site.telefono) if site.telefono else "", "secundario", true) }}
+    {{ boton("LinkedIn", site.linkedin, "secundario", true) }}
   </div>
-  <footer class="pie">{{ site.nombreCompleto }} · {{ site.rol }} · {{ site.ciudad }}</footer>
 </section>

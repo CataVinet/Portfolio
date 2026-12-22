@@ -1,34 +1,100 @@
 [
   {
-    "titulo": "Crédito Digital TAPP",
-    "meta": "TAPP · Caja Los Andes · 2023–2026",
-    "descripcion": "Simulación, validaciones de identidad, firma electrónica avanzada y contratación de un crédito 100% digital.",
-    "imagen": "",
-    "imagenAlt": "[Imagen: pantallas de simulación y firma]",
-    "url": "/casos/credito-digital-tapp/"
+    "id": "credito",
+    "destacado": true,
+    "categoria": "Servicios financieros",
+    "titulo": "Crédito digital",
+    "empresa": "TAPP · Caja Los Andes",
+    "descripcion": "Diseñé el flujo de crédito, desde la simulación hasta la firma electrónica.",
+    "url": "/casos/credito-digital-tapp/",
+    "imagenes": [
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Imagen pendiente: simulación",
+        "etiquetaCorta": "Simulación"
+      },
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Imagen pendiente: firma",
+        "etiquetaCorta": "Firma"
+      }
+    ]
   },
   {
-    "titulo": "Tarjetas TAPP",
-    "meta": "TAPP · Tarjetas",
-    "descripcion": "El ciclo completo de una tarjeta: solicitud, fabricación, despacho, seguimiento y bloqueo.",
-    "imagen": "",
-    "imagenAlt": "[Imagen: seguimiento de tarjeta]",
-    "url": ""
-  },
-  {
+    "id": "postcredito",
+    "destacado": true,
+    "categoria": "Servicios financieros",
     "titulo": "Postcrédito 3R",
-    "meta": "Caja Los Andes · Postcrédito · ~1 año",
-    "descripcion": "Reprogramación, repactación y refinanciamiento. Diseñado y desarrollado; no llegó a producción.",
-    "imagen": "",
-    "imagenAlt": "[Imagen: flujo de repactación]",
-    "url": ""
+    "empresa": "Caja Los Andes",
+    "descripcion": "Diseñé los flujos para reprogramar, repactar y refinanciar créditos.",
+    "url": "/casos/postcredito-3r/",
+    "enPreparacion": true,
+    "bajada": "Una nueva experiencia digital para reprogramar, repactar y refinanciar créditos.",
+    "imagenes": [
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Imagen pendiente: Postcrédito 3R"
+      }
+    ]
   },
   {
-    "titulo": "Webpay / Transbank",
-    "meta": "Transbank · vía TINET · ~1,5 años",
-    "descripcion": "Pagos digitales más simples: fichas de producto, pagos con QR y transferencias, validados con usuarios.",
-    "imagen": "",
-    "imagenAlt": "[Imagen: checkout Webpay]",
-    "url": ""
+    "id": "webpay",
+    "destacado": true,
+    "categoria": "Medios de pago",
+    "titulo": "Webpay",
+    "empresa": "Transbank",
+    "descripcion": "Realicé pruebas con usuarios para detectar dificultades al pagar con Webpay.",
+    "url": "/casos/webpay/",
+    "enPreparacion": true,
+    "bajada": "Mejorar la experiencia de pago online, reduciendo fricciones y facilitando las transacciones.",
+    "imagenes": [
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Imagen pendiente: Webpay"
+      }
+    ]
+  },
+  {
+    "id": "mercadito",
+    "destacado": true,
+    "categoria": "E-commerce",
+    "titulo": "El Mercadito Nacional",
+    "empresa": "",
+    "descripcion": "Rediseñé la interfaz de compra y el checkout de la tienda online.",
+    "url": "https://www.behance.net/gallery/116202129/REDISENO-UI-EL-MERCADITO-NACIONAL",
+    "externo": "Behance",
+    "imagenes": [
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Imagen pendiente: tienda en escritorio"
+      },
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Checkout"
+      }
+    ]
+  },
+  {
+    "id": "tarjetas",
+    "destacado": false,
+    "categoria": "Servicios financieros",
+    "titulo": "Tarjetas TAPP",
+    "empresa": "TAPP",
+    "descripcion": "El ciclo completo de una tarjeta: solicitud, fabricación, despacho, seguimiento y bloqueo.",
+    "url": "/casos/tarjetas-tapp/",
+    "enPreparacion": true,
+    "imagenes": [
+      {
+        "src": "",
+        "alt": "",
+        "etiqueta": "Imagen pendiente: seguimiento de tarjeta"
+      }
+    ]
   }
 ]

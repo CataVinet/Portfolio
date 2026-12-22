@@ -1,3 +1,4 @@
+{%- from "componentes.njk" import asterisco, boton -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,30 +6,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23b8cb18'/%3E%3Cpath d='M50 22v56M22 50h56M30 30l40 40M70 30 30 70' stroke='%23242624' stroke-width='7'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/main.js" defer></script>
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  {% include "simbolos.njk" %}
 
-  <header class="nav section">
-    <a href="/" class="nav__logo">{{ site.nombre }}</a>
-    {% if nav == "caso" %}
-      <a class="nav__enlace nav__volver" href="/#casos">← Todos los casos</a>
-    {% else %}
-      <nav class="nav__enlaces" aria-label="Principal">
-        <a class="nav__enlace" href="#casos">Casos</a>
-        <a class="nav__enlace" href="#como-trabajo">Cómo trabajo</a>
-        <a class="nav__enlace" href="#trayectoria">Trayectoria</a>
-        <a class="btn btn--oscuro" href="#contacto">Contacto</a>
+  <header class="nav">
+    <div class="nav__fila section">
+      <a href="/#inicio" class="nav__logo" aria-label="{{ site.nombre }}, ir al inicio">{{ site.nombre }} {{ asterisco() }}</a>
+      <button class="nav__boton" type="button" aria-expanded="false" aria-controls="menu">
+        <span>Menú</span>
+        <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 2h20M8 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <nav class="nav__enlaces" id="menu" aria-label="Principal">
+        <a href="/#inicio"{% if nav == "home" %} aria-current="location"{% endif %}>Inicio</a>
+        <a href="/#proyectos"{% if nav == "proyectos" or nav == "caso" %} aria-current="true"{% endif %}>Proyectos</a>
+        <a href="/#sobre-mi">Sobre mí</a>
+        <a href="/#contacto">Contacto</a>
       </nav>
-    {% endif %}
+    </div>
   </header>
 
-  <main>
+  <main id="contenido" tabindex="-1">
     {{ content | safe }}
   </main>
 
+  {% include "pie.njk" %}
 </body>
 </html>

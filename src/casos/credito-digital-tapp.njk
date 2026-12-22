@@ -1,65 +1,191 @@
 ---
 layout: layouts/caso.njk
 permalink: /casos/credito-digital-tapp/
-title: Crédito Digital TAPP — Catalina Vinet
-description: "Caso: diseño de la experiencia completa de un crédito 100% digital en TAPP."
+title: Crédito digital TAPP — Catalina Vinet
+description: "Caso de estudio: diseño del primer crédito 100 % digital de Caja Los Andes, desde la simulación hasta la firma en la app TAPP."
 
-eyebrow: Caso · Crédito digital
-titular: "Crédito Digital TAPP: pedir un crédito sin pisar una sucursal"
-bajada: "Diseño, implementación y evolución de la experiencia completa: simulación, validaciones, firma electrónica avanzada y contratación."
+titular: Crédito digital TAPP
+eyebrow: Caja Los Andes · Servicios financieros · 2023–2026
+autoria: Catalina Vinet · UX/UI Designer
+bajada: "Participé desde los inicios en el diseño del primer crédito 100 % digital de Caja Los Andes. Desde la app TAPP, las personas podían simular, solicitar y firmar su crédito sin ir a una sucursal."
 
-ficha:
-  - etiqueta: Rol
-    valor: Product Designer
-  - etiqueta: Período
-    valor: 2023 – 2026 (aprox.)
-  - etiqueta: Equipo
-    valor: POs, desarrollo, legal, operaciones, servicio al cliente
-  - etiqueta: Servicios externos
-    valor: MCR, eCert, Quipu, Faico
+respuestas:
+  - titulo: Volver a simular
+    texto: Si la cuota superaba la capacidad de pago, la persona podía ajustar el monto y probar otra combinación de cuotas.
+    img: volver-a-simular
+    alt: "Pantalla «Ajusta el valor de tu cuota»: explica que la cuota supera la capacidad de pago, propone pedir un monto menor o más cuotas y ofrece un único botón, «Volver a simular», que lleva al simulador."
+  - titulo: Reintentar
+    texto: Si un servicio dejaba de responder, la persona podía volver a intentarlo o cancelar.
+    img: reintentar
+    alt: "Pantalla «No pudimos completar tu solicitud»: avisa de un problema de conexión y ofrece dos salidas, «Volver a intentar», que lleva al simulador, como acción principal y «Cancelar» como secundaria."
+  - titulo: Esperar
+    texto: Si ya había una solicitud en curso en una sucursal, la app explicaba por qué no se podía iniciar otra en ese momento.
+    img: esperar
+    alt: "Pantalla «Tienes una solicitud en curso»: explica que el proceso ya se inició en una sucursal, pide intentarlo más tarde y se cierra con el botón «Entendido»."
 
-imagenPrincipal:
-  src: ""
-  alt: "[Imagen principal: flujo de simulación → firma, en 3–4 pantallas móviles]"
-
-contexto:
-  - "Un crédito digital depende de muchos actores: servicios externos que validan identidad, documentos y firma; un área legal que exige textos obligatorios; y una migración tecnológica de Xamarin a React en curso."
-  - "El desafío era que la experiencia siguiera siendo comprensible para la persona que pide el crédito, con todas esas capas detrás."
-
-aporte:
-  yo:
-    - Levantamiento con stakeholders, testeos y análisis de funnels y tickets
-    - Propuestas de flujo, pantallas y UX writing
-    - Alternativas para negociar con legal y desarrollo
-    - QA visual de las interfaces implementadas
-  equipo:
-    - Priorización y alcance de cada iteración con los POs
-    - Aprobación de textos obligatorios con legal
-    - Adaptaciones según las capacidades de React
-    - Intervención del servicio externo que causaba abandono
-
-decisiones:
-  - tema: Reglamento
-    titulo: Un reglamento extenso, presentado por partes
-    descripcion: "Legal pedía mostrar el reglamento completo dentro del flujo. Identifiqué la carga cognitiva y el desplazamiento excesivo, propuse una presentación progresiva y la iteramos con PO, desarrollo y legal, conservando todos los textos obligatorios."
-    imagen: ""
-    imagenAlt: "[Antes / después del reglamento]"
-  - tema: Errores
-    titulo: "~50 errores, pocas pantallas"
-    descripcion: "Un servicio externo devolvía cerca de 50 errores distintos. Usé IA para entenderlos y clasificarlos, y propuse homologar pantallas y mensajes en vez de diseñar una interfaz por error. La propuesta se validó con legal."
-    imagen: ""
-    imagenAlt: "[Mapa de errores agrupados → pantallas homologadas]"
-  - tema: Simulación
-    titulo: Menos pasos para entender el crédito
-    descripcion: "Participé en reducir pasos y textos de la simulación final, para que la persona comprenda qué está contratando antes de firmar."
-    imagen: ""
-    imagenAlt: "[Simulación final: versión anterior vs. simplificada]"
-
-resultados:
-  - "Revisando funnels y tickets detectamos una caída provocada por un servicio externo. Tras intervenirlo se observó una mejora en la conversión. [AGREGAR CIFRA SOLO SI ESTÁ VALIDADA]"
-  - "Cuando el Design System no tenía un componente necesario, como un tooltip, adapté la solución con lo disponible y dejé la necesidad documentada para una próxima iteración."
+evolucion:
+  - fecha: "2023"
+    texto: Para simular, bastaba con elegir el monto y el número de cuotas.
+    recortes:
+      - [recorte-2023-monto-cuotas, 470, "Los dos únicos campos del simulador: «¿Cuánto necesitas?» y «¿En cuántas cuotas?»."]
+    alto: 1624
+    alt: "Simulador de 2023 completo: solo pide el monto y el número de cuotas antes del botón «Simular crédito»."
+  - fecha: "2024"
+    texto: La persona podía ajustar el monto preaprobado y elegir el seguro de cesantía.
+    recortes:
+      - [recorte-2024-oferta, 215, "Mensaje «Crédito preaprobado de $2.500.000», que invita a simular un monto distinto."]
+      - [recorte-2024-seguro, 205, "Casilla «Seguro de cesantía», marcada, con una explicación breve de su cobertura."]
+    alto: 1856
+    alt: "Simulador de 2024 completo: destaca el crédito preaprobado sobre el campo de monto, que se puede editar, y agrega la casilla del seguro de cesantía bajo las cuotas."
+  - fecha: "2025"
+    texto: El flujo mostraba el avance en cinco pasos y pedía el tipo de contrato.
+    recortes:
+      - [recorte-2025-avance, 123, "Barra de avance con el texto «Paso 1 de 5»."]
+      - [recorte-2025-contrato, 190, "Campo obligatorio «¿Cuál es tu tipo de contrato?»."]
+    alto: 2038
+    alt: "Simulador de 2025 completo: una barra indica «Paso 1 de 5» y el tipo de contrato aparece como campo obligatorio después del monto y las cuotas."
+  - fecha: "2026"
+    cambio: De 5 a 4 pasos
+    texto: La solicitud pasó a cuatro pasos e incorporó la autorización REDEC.
+    recortes:
+      - [recorte-2026-avance, 123, "Barra de avance con el texto «Paso 1 de 4»."]
+      - [recorte-2026-redec, 233, "Casilla «Autorización REDEC», sin marcar, para consultar la información financiera registrada en la CMF."]
+    alto: 1760
+    alt: "Simulador de 2026 completo: la barra indica «Paso 1 de 4»; monto, cuotas y tipo de contrato siguen primero, y el seguro de cesantía y la autorización REDEC quedan en tarjetas separadas."
 
 siguiente:
-  titulo: Tarjetas TAPP
-  url: "#"
+  titulo: Postcrédito 3R
+  url: /casos/postcredito-3r/
 ---
+{% from "componentes.njk" import captura, dispositivo, cheuron %}
+
+<div class="section">
+  <div class="caso-portada">
+    {{ dispositivo("credito-tapp/portada-1-simulacion", "Paso 1 de 4 en TAPP: la persona simula su crédito con el monto, las cuotas y el tipo de contrato.") }}
+    {{ dispositivo("credito-tapp/portada-2-comparacion", "Paso 2 de 4: compara su simulación con otras alternativas de cuotas y elige una.") }}
+    {{ dispositivo("credito-tapp/portada-3-resumen", "Paso 3 de 4: revisa el resumen del crédito, con la cuota, el monto y la forma de pago.") }}
+  </div>
+</div>
+
+<section class="desafio section franja" aria-labelledby="desafio">
+  <h2 class="titulo-bloque" id="desafio">El desafío</h2>
+  <div>
+    <p class="desafio__pregunta">¿Cómo guiar a una persona desde la simulación hasta la firma y ayudarla a decidir qué hacer si su solicitud se interrumpe?</p>
+    <p class="desafio__texto">Estuve a cargo del diseño de los flujos y las interfaces. Trabajé con Producto, Desarrollo, Negocio, Legal, Operaciones y Servicio para definir los distintos escenarios y acompañé al equipo durante la implementación.</p>
+  </div>
+</section>
+
+<section class="caso-seccion section franja" aria-labelledby="detenida">
+  <div class="caso-seccion__intro">
+    <div>
+      <h2 class="titulo-caso" id="detenida"><span>01.</span> ¿Qué pasa cuando la solicitud se detiene?</h2>
+      <p class="caso-cifra"><strong class="cifra">60</strong> errores y validaciones analizados</p>
+    </div>
+    <div class="caso-seccion__texto">
+      <p>Con apoyo de IA, analicé 60 errores y validaciones del proceso. Para agruparlos, me guié por una pregunta que podía responder desde la perspectiva de quien solicitaba el crédito.</p>
+      <p class="caso-destacado">¿Qué puedo hacer ahora?</p>
+      <p>En una matriz vinculé cada situación con el mensaje que vería la persona, la acción disponible y la pantalla a la que llegaría después.</p>
+    </div>
+  </div>
+  <ul class="respuestas">
+    {% for r in respuestas %}
+    <li>
+      <h3 class="titulo-bloque">{{ r.titulo }}</h3>
+      <p>{{ r.texto }}</p>
+      {{ captura(r.img, r.alt, 1624) }}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="caso-seccion caso-seccion--suave section franja" aria-labelledby="simulador">
+  <div class="caso-seccion__intro">
+    <h2 class="titulo-caso" id="simulador"><span>02.</span> Cómo cambió el simulador</h2>
+    <div class="caso-seccion__texto">
+      <p>El desafío fue incorporar nuevos requerimientos de negocio y regulatorios sin perder la claridad del proceso de simulación.</p>
+    </div>
+  </div>
+  <ol class="evolucion">
+    {% for e in evolucion %}
+    <li>
+      <div class="evolucion__fecha">
+        <h3>{{ e.fecha }}</h3>
+        {% if e.cambio %}<p>{{ e.cambio }}</p>{% endif %}
+      </div>
+      <p>{{ e.texto }}</p>
+      <div class="evolucion__recortes">
+        {% for r in e.recortes %}<img src="/img/casos/credito-tapp/{{ r[0] }}.webp" width="718" height="{{ r[1] }}" alt="{{ r[2] }}" loading="lazy" decoding="async">{% endfor %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="comparacion">
+    <ul class="comparacion__pantallas" aria-label="Pantallas completas del simulador, de 2023 a 2026">
+      {% for e in evolucion %}
+      <li><span>{{ e.fecha }}</span> <img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="Pantalla completa del simulador" loading="lazy" decoding="async"></li>
+      {% endfor %}
+    </ul>
+    <button class="enlace comparacion__abrir" type="button" aria-haspopup="dialog" data-visor="visor-simulador">Ampliar comparación {{ cheuron() }}</button>
+  </div>
+  <dialog class="visor" id="visor-simulador" aria-labelledby="visor-titulo">
+    <div class="visor__barra">
+      <h2 class="titulo-bloque" id="visor-titulo" tabindex="-1">Comparación del simulador</h2>
+      <button class="btn btn--secundario" type="button" data-cerrar>Cerrar</button>
+      <div class="visor__fechas" role="group" aria-label="Elegir pantalla">
+        {% for e in evolucion %}<button type="button"{% if loop.first %} aria-current="true"{% endif %}>{{ e.fecha }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="visor__pantallas" tabindex="0" role="region" aria-label="Pantallas del simulador">
+      {% for e in evolucion %}
+      <figure>
+        <figcaption>{{ e.fecha }}</figcaption>
+        <img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="{{ e.alt }}" loading="lazy" decoding="async">
+      </figure>
+      {% endfor %}
+    </div>
+  </dialog>
+</section>
+
+<section class="caso-seccion section franja" aria-labelledby="canales">
+  <div class="caso-seccion__intro">
+    <h2 class="titulo-caso" id="canales"><span>03.</span> Un mismo recorrido en tres canales</h2>
+    <div class="caso-seccion__texto">
+      <p>Tomamos el flujo de TAPP como referencia para homologar la solicitud de crédito en la app de Caja Los Andes y en la Sucursal Virtual.</p>
+      <p>Mi trabajo consistió en mantener el orden de las etapas y las decisiones que debía tomar la persona, adaptando las pantallas a la navegación y los componentes de cada plataforma. Así, quien iniciara la solicitud en la web encontraría la misma secuencia de contratación que en la app.</p>
+    </div>
+  </div>
+  <div class="canales">
+    <figure class="canal">
+      <figcaption class="titulo-bloque">TAPP</figcaption>
+      {{ captura("simulador-2026", "Simulación en TAPP: una columna con monto, cuotas y tipo de contrato, y las autorizaciones al final, sobre un botón fijo «Continuar».", 1760) }}
+    </figure>
+    <figure class="canal">
+      <figcaption class="titulo-bloque">App Caja Los Andes</figcaption>
+      {{ captura("canal-app", "La misma etapa en la app Caja Los Andes: conserva monto, cuotas, REDEC, seguro y contrato dentro de una tarjeta, con el menú y los campos propios de esa app.", 2492) }}
+    </figure>
+    <figure class="canal canal--web">
+      <figcaption class="titulo-bloque">Sucursal Virtual</figcaption>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/img/casos/credito-tapp/canal-web-detalle.webp" width="1400" height="1332">
+        <img class="captura" src="/img/casos/credito-tapp/canal-web.webp" width="2000" height="1485" loading="lazy" decoding="async" alt="La misma etapa en la Sucursal Virtual: monto y cuotas comparten fila para aprovechar el ancho del escritorio, seguidos por REDEC, seguro y tipo de contrato, junto a la navegación lateral del sitio.">
+      </picture>
+      <a class="enlace" href="/img/casos/credito-tapp/canal-web.webp">Ampliar captura {{ cheuron() }}</a>
+    </figure>
+  </div>
+</section>
+
+<section class="resultado section franja" aria-labelledby="resultados">
+  <h2 class="titulo-caso" id="resultados"><span>04.</span> Resultados del producto</h2>
+  <p><strong class="cifra">15 %</strong> <span>de participación promedio del crédito digital en las colocaciones de Caja Los Andes entre noviembre de 2025 y marzo de 2026.</span></p>
+</section>
+
+<section class="caso-seccion section franja" aria-labelledby="aprendi">
+  <div class="caso-seccion__intro">
+    <h2 class="titulo-caso" id="aprendi"><span>05.</span> Lo que aprendí</h2>
+    <div class="caso-seccion__texto">
+      <p>Al categorizar los 60 errores y validaciones del crédito, aprendí a distinguir cuándo dos situaciones necesitaban respuestas distintas y cuándo podían compartir una misma solución. El criterio era qué necesitaba saber la persona y qué podía hacer después.</p>
+      <p>Por ejemplo, varias fallas de comunicación con los servicios permitían volver a intentar la operación. Agruparlas bajo una misma respuesta evitaba que Diseño y Desarrollo tuvieran que crear y mantener una pantalla distinta para cada falla.</p>
+      <p class="caso-destacado">Aprendí que simplificar también implica pensar en cómo se construye, mantiene y evoluciona un producto.</p>
+    </div>
+  </div>
+</section>

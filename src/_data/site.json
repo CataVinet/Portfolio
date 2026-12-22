@@ -1,9 +1,10 @@
 {
   "nombre": "Catalina Vinet",
-  "nombreCompleto": "Catalina Vinet Pérez",
-  "rol": "Product Designer",
-  "ciudad": "Rancagua, Chile",
-  "correo": "",
-  "linkedin": "",
+  "rol": "UX/UI & Product Designer",
+  "correo": "catavinetp@gmail.com",
+  "asuntoCorreo": "Contacto desde tu portafolio",
+  "telefono": "56944115875",
+  "telefonoVisible": "+56 9 4411 5875",
+  "linkedin": "https://www.linkedin.com/in/catalinavinet/",
   "cv": ""
 }

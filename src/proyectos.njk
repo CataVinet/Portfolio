@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+permalink: /proyectos/
+title: Proyectos · Catalina Vinet
+description: Proyectos de Catalina Vinet en servicios financieros, medios de pago y e-commerce.
+nav: proyectos
+---
+{% from "componentes.njk" import imagen, infoProyecto %}
+
+<section class="lista section" aria-labelledby="t-lista">
+  <h1 class="titulo-pagina" id="t-lista">Proyectos</h1>
+  {% for caso in casos %}
+  <article class="lista__fila" aria-labelledby="p-{{ caso.id }}">
+    {{ imagen(caso.imagenes[0].src, caso.imagenes[0].alt, "lista__img", caso.imagenes[0].etiqueta) }}
+    {{ infoProyecto(caso, "h2") }}
+  </article>
+  {% endfor %}
+</section>
