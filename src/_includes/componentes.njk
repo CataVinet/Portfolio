@@ -53,3 +53,6 @@
     {% endif %}
   </div>
 {% endmacro %}
+
+{# Captura real de un caso (750 px de ancho = 375 a 2x). Declara su tamaño para que la página no salte al cargar. #}
+{% macro captura(nombre, alt, alto, diferida=true) %}<img class="captura" src="/img/casos/credito-tapp/{{ nombre }}.webp" alt="{{ alt }}" width="750" height="{{ alto }}"{% if diferida %} loading="lazy"{% endif %} decoding="async">{% endmacro %}
