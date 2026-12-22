@@ -20,14 +20,14 @@
 
   <header class="nav">
     <div class="nav__fila section">
-      <a href="/" class="nav__logo">{{ site.nombre }} {{ asterisco() }}</a>
+      <a href="/#inicio" class="nav__logo" aria-label="{{ site.nombre }}, ir al inicio">{{ site.nombre }} {{ asterisco() }}</a>
       <button class="nav__boton" type="button" aria-expanded="false" aria-controls="menu">
         <span>Menú</span>
         <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 2h20M8 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
       <nav class="nav__enlaces" id="menu" aria-label="Principal">
-        <a href="/" {% if nav == "home" %}aria-current="page"{% endif %}>Inicio</a>
-        <a href="/proyectos/" {% if nav == "proyectos" %}aria-current="page"{% elif nav == "caso" %}aria-current="true"{% endif %}>Proyectos</a>
+        <a href="/#inicio"{% if nav == "home" %} aria-current="location"{% endif %}>Inicio</a>
+        <a href="/#proyectos"{% if nav == "proyectos" or nav == "caso" %} aria-current="true"{% endif %}>Proyectos</a>
         <a href="/#sobre-mi">Sobre mí</a>
         <a href="/#contacto">Contacto</a>
       </nav>

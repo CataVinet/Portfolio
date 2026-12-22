@@ -5,12 +5,12 @@
     "etiqueta": "Fotografía pendiente"
   },
   "presentacion": [
-    "Soy diseñadora industrial de formación, con más de cinco años de experiencia como diseñadora UX/UI en productos digitales, principalmente en fintech y servicios financieros.",
-    "Mi trabajo combina investigación, pensamiento crítico y diseño para responder tanto a las necesidades de las personas como a los objetivos del negocio."
+    "Soy diseñadora UX/UI con más de cinco años de experiencia en productos digitales, principalmente en fintech y servicios financieros.",
+    "Combino investigación, pensamiento crítico y diseño para responder a las necesidades de las personas y a los objetivos del negocio."
   ],
   "recorrido": [
-    "Mi recorrido profesional no ha sido lineal. Antes de dedicarme al diseño digital, trabajé en diseño industrial, lideré equipos y desarrollé mi propio emprendimiento.",
-    "Estas experiencias me han permitido abordar el diseño desde una mirada más amplia, entendiendo no solo las necesidades de las personas, sino también los desafíos del negocio y la implementación de las soluciones."
+    "Antes de diseñar productos digitales, lideré un taller de muebles y desarrollé mi propio emprendimiento.",
+    "Esa experiencia cambió mi forma de diseñar. Desde el inicio, trabajo con quienes van a implementar cada solución."
   ],
   "trayectoria": [
     {
@@ -24,8 +24,8 @@
       "empresa": false
     },
     {
-      "hito": "Comercio electrónico",
-      "detalle": "El Mercadito Nacional",
+      "hito": "El Mercadito Nacional",
+      "detalle": "Comercio electrónico",
       "empresa": true
     },
     {
@@ -58,22 +58,22 @@
     {
       "icono": "comprender",
       "titulo": "Comprender la complejidad",
-      "descripcion": "Investigar y analizar el contexto, considerando usuarios, negocio y restricciones."
+      "descripcion": "Investigo qué necesita cada persona y qué exigen las reglas del negocio."
     },
     {
       "icono": "evidencia",
       "titulo": "Diseñar con evidencia",
-      "descripcion": "Utilizar investigación, métricas y feedback para fundamentar decisiones."
+      "descripcion": "Cruzo pruebas de usabilidad, datos de abandono y consultas de clientes."
     },
     {
       "icono": "equipo",
       "titulo": "Construir en equipo",
-      "descripcion": "Integrar distintas perspectivas para lograr soluciones viables."
+      "descripcion": "Acuerdo soluciones con producto, desarrollo y legal."
     },
     {
       "icono": "implementacion",
       "titulo": "Cuidar la implementación",
-      "descripcion": "Acompañar el desarrollo y realizar QA visual antes de la salida a producción."
+      "descripcion": "Hago QA visual con desarrollo en el entorno de prueba antes de publicar."
     }
   ],
   "compartir": [
@@ -84,23 +84,24 @@
       "imagen": {
         "src": "",
         "alt": "",
-        "etiqueta": "Imagen pendiente: fotografía de la comunidad"
+        "etiqueta": "Imagen pendiente: fotografía de la comunidad",
+        "etiquetaCorta": "Imagen pendiente: comunidad"
       }
     },
     {
       "id": "docencia",
       "titulo": "Docencia",
-      "descripcion": "Experiencia enseñando y acompañando la formación de nuevos profesionales.",
+      "descripcion": "Fui docente en INACAP y acompañé a estudiantes de UX/UI en la UDD.",
       "imagen": {
         "src": "",
         "alt": "",
-        "etiqueta": "Imagen pendiente: clase o material docente"
+        "etiqueta": "Imagen pendiente: clase o material"
       }
     },
     {
       "id": "ia",
       "titulo": "Diseño e IA",
-      "descripcion": "Exploración de nuevas herramientas y metodologías de inteligencia artificial aplicadas a los procesos de diseño.",
+      "descripcion": "Usé IA para agrupar errores de un servicio externo y proponer mensajes comunes.",
       "imagen": {
         "src": "",
         "alt": ""

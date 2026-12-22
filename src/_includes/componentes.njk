@@ -4,11 +4,11 @@
 #}
 
 {# Imagen: si hay archivo lo muestra; si no, deja un placeholder identificado #}
-{% macro imagen(src, alt, clase, etiqueta="") %}
+{% macro imagen(src, alt, clase, etiqueta="", corta="") %}
   {% if src %}
     <img class="{{ clase }} imagen" src="{{ src }}" alt="{{ alt }}" loading="lazy" decoding="async">
   {% else %}
-    <div class="placeholder {{ clase }}"><span>{{ etiqueta or alt }}</span></div>
+    <div class="placeholder {{ clase }}"><span>{% if corta %}<span class="solo-amplio">{{ etiqueta }}</span><span class="solo-movil">{{ corta }}</span>{% else %}{{ etiqueta or alt }}{% endif %}</span></div>
   {% endif %}
 {% endmacro %}
 
@@ -16,9 +16,9 @@
 
 {% macro asterisco() %}<span class="asterisco" aria-hidden="true"><svg><use href="#i-asterisco"/></svg></span>{% endmacro %}
 
-{# Botón. tipo: primario | secundario | acento. Sin href queda deshabilitado. #}
-{% macro boton(texto, href, tipo="primario", extra="") %}
-  {% if href %}<a class="btn btn--{{ tipo }}" href="{{ href }}" {{ extra | safe }}>{{ texto }} {{ cheuron() }}</a>
+{# Botón. tipo: primario | secundario | acento. Sin href queda deshabilitado; con externo abre otra pestaña y lo avisa. #}
+{% macro boton(texto, href, tipo="primario", externo=false) %}
+  {% if href %}<a class="btn btn--{{ tipo }}" href="{{ href }}"{% if externo %} target="_blank" rel="noopener"{% endif %}>{% if externo %}<span>{{ texto }}<span class="solo-lector"> (abre en otra pestaña)</span></span>{% else %}{{ texto }}{% endif %} {{ cheuron() }}</a>
   {% else %}<a class="btn btn--{{ tipo }}" role="link" aria-disabled="true">{{ texto }} {{ cheuron() }}</a>{% endif %}
 {% endmacro %}
 
@@ -43,13 +43,13 @@
   {% set a = caso.imagenes[0] %}{% set b = caso.imagenes[1] %}
   <div class="proyecto__visual">
     {% if caso.id == "credito" %}
-      <div class="telefonos">{{ imagen(a.src, a.alt, "telefono", a.etiqueta) }}{{ imagen(b.src, b.alt, "telefono", b.etiqueta) }}</div>
+      <div class="telefonos">{{ imagen(a.src, a.alt, "telefono", a.etiqueta, a.etiquetaCorta) }}{{ imagen(b.src, b.alt, "telefono", b.etiqueta, b.etiquetaCorta) }}</div>
     {% elif caso.id == "webpay" %}
       <div class="ventana"><b aria-hidden="true"><i></i><i></i><i></i></b>{{ imagen(a.src, a.alt, "ventana__img", a.etiqueta) }}</div>
     {% elif caso.id == "mercadito" %}
       <div class="dispositivos"><div class="ventana"><b aria-hidden="true"><i></i><i></i><i></i></b>{{ imagen(a.src, a.alt, "ventana__img", a.etiqueta) }}</div>{{ imagen(b.src, b.alt, "telefono", b.etiqueta) }}</div>
     {% else %}
-      {{ imagen(a.src, a.alt, "lamina lamina--" + caso.id, a.etiqueta) }}
+      {{ imagen(a.src, a.alt, "lamina", a.etiqueta) }}
     {% endif %}
   </div>
 {% endmacro %}

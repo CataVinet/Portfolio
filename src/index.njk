@@ -4,10 +4,10 @@ title: Catalina Vinet · UX/UI & Product Designer
 description: Portafolio de Catalina Vinet, diseñadora UX/UI con más de cinco años de experiencia en productos digitales, principalmente en fintech y servicios financieros.
 nav: home
 ---
-{% from "componentes.njk" import imagen, boton, cheuron, asterisco, infoProyecto, visualProyecto %}
+{% from "componentes.njk" import imagen, boton, asterisco, infoProyecto, visualProyecto %}
 
 <!-- Hero -->
-<section class="hero section" aria-labelledby="t-hero">
+<section class="hero section" id="inicio" aria-labelledby="t-hero">
   <div class="hero__textos">
     <div class="hero__identidad">
       <p class="hero__rol">{{ site.rol }}</p>
@@ -24,10 +24,7 @@ nav: home
 
 <!-- Proyectos destacados -->
 <section class="destacados franja section" id="proyectos" aria-labelledby="t-proyectos">
-  <div class="encabezado">
-    <h2 class="titulo-seccion" id="t-proyectos">Proyectos destacados</h2>
-    <a class="enlace" href="/proyectos/" aria-label="Ver todos los proyectos">Ver todos {{ cheuron() }}</a>
-  </div>
+  <h2 class="titulo-seccion" id="t-proyectos">Proyectos destacados</h2>
   <div class="bento">
     {% for caso in casos %}{% if caso.destacado %}
     <article class="proyecto proyecto--{{ caso.id }}" aria-labelledby="p-{{ caso.id }}">
@@ -43,11 +40,11 @@ nav: home
   <div class="recorrido__texto">
     <h2 class="titulo-seccion" id="t-recorrido">Mi recorrido</h2>
     {% for p in home.recorrido %}<p>{{ p }}</p>{% endfor %}
-    {{ boton("Ver currículum", site.cv, "acento", 'target="_blank" rel="noopener"') }}
+    {{ boton("Ver currículum", site.cv, "acento", true) }}
     {% if not site.cv %}<p class="nota">PDF pendiente de incorporar.</p>{% endif %}
   </div>
-  <ol class="linea" aria-label="Línea de tiempo de mi trayectoria">
-    {% for h in home.trayectoria %}<li{% if h.empresa %} class="linea__empresa"{% endif %}><b>{{ h.hito }}</b><span>{{ h.detalle }}</span></li>
+  <ol class="linea" role="list" aria-label="Línea de tiempo de mi trayectoria">
+    {% for h in home.trayectoria %}<li{% if h.empresa %} class="linea__empresa"{% endif %}><b>{{ h.hito }}</b> <span>{{ h.detalle }}</span></li>
     {% endfor %}
   </ol>
 </section>
@@ -71,10 +68,10 @@ nav: home
     {% for c in home.compartir %}
     <article>
       {% if c.flujo and not c.imagen.src %}
-      <ol class="compartir__img flujo" aria-label="Proceso real de diseño apoyado por IA">
-        {% for f in c.flujo %}<li{% if f.ia %} class="flujo__ia"{% endif %}>{{ f.paso }}<small>{{ f.detalle }}</small></li>{% endfor %}
+      <ol class="compartir__img flujo" role="list" aria-label="Proceso real de diseño apoyado por IA">
+        {% for f in c.flujo %}<li{% if f.ia %} class="flujo__ia"{% endif %}>{{ f.paso }} <small>{{ f.detalle }}</small></li>{% endfor %}
       </ol>
-      {% else %}{{ imagen(c.imagen.src, c.imagen.alt, "compartir__img", c.imagen.etiqueta) }}{% endif %}
+      {% else %}{{ imagen(c.imagen.src, c.imagen.alt, "compartir__img", c.imagen.etiqueta, c.imagen.etiquetaCorta) }}{% endif %}
       <h3 class="titulo-bloque">{{ c.titulo }}</h3>
       <p>{{ c.descripcion }}</p>
     </article>
@@ -87,10 +84,16 @@ nav: home
   <h2 class="contacto__titulo" id="t-contacto">Conversemos {{ asterisco() }}</h2>
   <div class="contacto__acciones">
     <a class="correo" {% if site.correo %}href="mailto:{{ site.correo }}?subject={{ site.asuntoCorreo | urlencode }}"{% else %}role="link" aria-disabled="true"{% endif %}>
-      <span><b>Correo</b><span class="correo__dir">{{ site.correo or "Pendiente de completar" }}</span></span>
+      <span><b>Correo</b> <span class="correo__dir">{{ site.correo or "Pendiente de completar" }}</span></span>
       <svg class="cheuron" width="14" height="22" aria-hidden="true"><use href="#i-cheuron"/></svg>
     </a>
-    {{ boton("WhatsApp", ("https://wa.me/" + site.telefono) if site.telefono else "", "secundario", 'target="_blank" rel="noopener"') }}
-    {{ boton("LinkedIn", site.linkedin, "secundario", 'target="_blank" rel="noopener"') }}
+    {% if site.correo %}
+    <div class="copiar">
+      <button class="copiar__boton" type="button" data-copiar="{{ site.correo }}"><span>Copiar correo</span><svg width="22" height="22" aria-hidden="true"><use href="#i-copiar"/></svg></button>
+      <p class="copiar__estado" role="status"></p>
+    </div>
+    {% endif %}
+    {{ boton("WhatsApp", ("https://wa.me/" + site.telefono) if site.telefono else "", "secundario", true) }}
+    {{ boton("LinkedIn", site.linkedin, "secundario", true) }}
   </div>
 </section>

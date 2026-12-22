@@ -5,18 +5,20 @@
     "categoria": "Servicios financieros",
     "titulo": "Crédito digital",
     "empresa": "TAPP · Caja Los Andes",
-    "descripcion": "Una experiencia de financiamiento digital, desde la simulación hasta la firma del crédito.",
+    "descripcion": "Diseñé el flujo de crédito, desde la simulación hasta la firma electrónica.",
     "url": "/casos/credito-digital-tapp/",
     "imagenes": [
       {
         "src": "",
         "alt": "",
-        "etiqueta": "Imagen pendiente: simulación"
+        "etiqueta": "Imagen pendiente: simulación",
+        "etiquetaCorta": "Simulación"
       },
       {
         "src": "",
         "alt": "",
-        "etiqueta": "Imagen pendiente: firma"
+        "etiqueta": "Imagen pendiente: firma",
+        "etiquetaCorta": "Firma"
       }
     ]
   },
@@ -26,9 +28,10 @@
     "categoria": "Servicios financieros",
     "titulo": "Postcrédito 3R",
     "empresa": "Caja Los Andes",
-    "descripcion": "Una nueva experiencia digital para reprogramar, repactar y refinanciar créditos.",
+    "descripcion": "Diseñé los flujos para reprogramar, repactar y refinanciar créditos.",
     "url": "/casos/postcredito-3r/",
     "enPreparacion": true,
+    "bajada": "Una nueva experiencia digital para reprogramar, repactar y refinanciar créditos.",
     "imagenes": [
       {
         "src": "",
@@ -43,9 +46,10 @@
     "categoria": "Medios de pago",
     "titulo": "Webpay",
     "empresa": "Transbank",
-    "descripcion": "Mejorar la experiencia de pago online, reduciendo fricciones y facilitando las transacciones.",
+    "descripcion": "Realicé pruebas con usuarios para detectar dificultades al pagar con Webpay.",
     "url": "/casos/webpay/",
     "enPreparacion": true,
+    "bajada": "Mejorar la experiencia de pago online, reduciendo fricciones y facilitando las transacciones.",
     "imagenes": [
       {
         "src": "",
@@ -60,7 +64,7 @@
     "categoria": "E-commerce",
     "titulo": "El Mercadito Nacional",
     "empresa": "",
-    "descripcion": "Rediseño de la experiencia de compra online, con foco en la interfaz y el proceso de checkout.",
+    "descripcion": "Rediseñé la interfaz de compra y el checkout de la tienda online.",
     "url": "https://www.behance.net/gallery/116202129/REDISENO-UI-EL-MERCADITO-NACIONAL",
     "externo": "Behance",
     "imagenes": [
@@ -72,7 +76,7 @@
       {
         "src": "",
         "alt": "",
-        "etiqueta": "Imagen pendiente: checkout"
+        "etiqueta": "Checkout"
       }
     ]
   },

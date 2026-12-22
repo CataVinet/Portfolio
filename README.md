@@ -30,21 +30,21 @@ npm run build    # genera el sitio final en _site/
 
 En `site.json`, `telefono` va en formato internacional y solo con dígitos (se usa en
 WhatsApp y en la llamada) y `telefonoVisible` es el texto que se lee en el footer.
-Un campo vacío deja su acción deshabilitada. Para activar "Ver currículum", guarda el
+Un campo vacío deja su acción deshabilitada. "Copiar correo" usa el mismo `correo`. Para activar "Ver currículum", guarda el
 PDF en `src/img/` y pon su ruta en `cv`, por ejemplo `"cv": "/img/cv-catalina-vinet.pdf"`.
 
 ### Agregar imágenes
 
 Guarda el archivo en `src/img/` y completa `src` y `alt` en `casos.json` o `home.json`,
 por ejemplo `"src": "/img/webpay.jpg"`. Mientras `src` esté vacío se muestra un
-placeholder con el texto de `etiqueta`.
+placeholder con el texto de `etiqueta` (`etiquetaCorta` es la versión para celular).
 
 | Imagen | Proporción | Tamaño sugerido |
 | --- | --- | --- |
-| Fotografía personal | 4:5 vertical | 1040 × 1300 |
+| Fotografía personal (rostro al centro; el recorte quita la esquina superior izquierda y la inferior derecha) | 4:5 vertical | 1040 × 1300 |
 | Crédito digital (2) | vertical | 640 × 1400 |
 | Postcrédito 3R | 16:9 | 1280 × 720 |
-| Webpay | 2:1 | 1280 × 640 |
+| Webpay | cerca de 2:1 | 1280 × 640 |
 | Mercadito, escritorio | 16:9 | 1600 × 900 |
 | Mercadito, checkout | 1:2 vertical | 480 × 960 |
 | Comunidad y docencia | 5:4 | 1200 × 960 |
@@ -52,7 +52,9 @@ placeholder con el texto de `etiqueta`.
 ### Agregar un caso nuevo
 
 1. Copia `src/casos/credito-digital-tapp.njk` con otro nombre y cambia `permalink` y los textos.
-2. En `src/_data/casos.json`, pon esa ruta en el `url` del proyecto y quita `"enPreparacion": true`.
+2. En `src/_data/casos.json`, pon esa ruta en el `url` del proyecto y quita `"enPreparacion": true` y `bajada`.
+
+`descripcion` es el texto de la tarjeta; `bajada`, el de la página provisoria del caso.
 
 ## Publicar en GitHub Pages
 

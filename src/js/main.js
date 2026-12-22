@@ -18,6 +18,77 @@ document.addEventListener("keydown", (e) => {
     boton.focus();
   }
 });
+// Al salir del menú con el teclado se cierra, para que no tape el elemento enfocado
+document.querySelector(".nav").addEventListener("focusout", (e) => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) abrirMenu(false);
+});
+
+// Sección activa en la Home: la última que cruzó el 40 % superior de la ventana.
+// Las secciones sin enlace propio (Mi enfoque, Compartir) mantienen activa la anterior.
+const secciones = [...menu.querySelectorAll("a")]
+  .map((enlace) => ({ enlace, seccion: document.getElementById(enlace.hash.slice(1)) }))
+  .filter(({ seccion }) => seccion);
+
+if (secciones.length) {
+  const marcar = () => {
+    const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const activa = alFinal
+      ? secciones.at(-1)
+      : secciones.findLast(({ seccion }) => seccion.getBoundingClientRect().top <= innerHeight * 0.4) ?? secciones[0];
+    for (const s of secciones) {
+      if (s === activa) s.enlace.setAttribute("aria-current", "location");
+      else s.enlace.removeAttribute("aria-current");
+    }
+  };
+  let pendiente = false;
+  const programar = () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => {
+      pendiente = false;
+      marcar();
+    });
+  };
+  addEventListener("scroll", programar, { passive: true });
+  addEventListener("resize", programar);
+  marcar();
+}
+
+// Copiar el correo y confirmarlo en una región que leen los lectores de pantalla
+async function copiar(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    return true;
+  } catch {
+    // Sin permiso o sin HTTPS: método anterior, que devuelve el foco al terminar
+    const foco = document.activeElement;
+    const campo = document.createElement("textarea");
+    campo.value = texto;
+    campo.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(campo);
+    campo.select();
+    const listo = document.execCommand("copy");
+    campo.remove();
+    foco?.focus({ preventScroll: true });
+    return listo;
+  }
+}
+
+const botonCopiar = document.querySelector("[data-copiar]");
+if (botonCopiar) {
+  const estado = botonCopiar.parentElement.querySelector("[role=status]");
+  let limpiar;
+  botonCopiar.addEventListener("click", async () => {
+    clearTimeout(limpiar);
+    estado.textContent = "";
+    const listo = await copiar(botonCopiar.dataset.copiar);
+    // El cambio diferido hace que se anuncie también al copiar por segunda vez
+    setTimeout(() => {
+      estado.textContent = listo ? "Correo copiado" : "No se pudo copiar";
+      limpiar = setTimeout(() => (estado.textContent = ""), 5000);
+    }, 50);
+  });
+}
 
 // Año del copyright, aunque el sitio no se vuelva a compilar
 document.querySelector("[data-anio]").textContent = new Date().getFullYear();
