@@ -24,34 +24,34 @@ respuestas:
     alt: "Pantalla «Tienes una solicitud en curso»: explica que el proceso ya se inició en una sucursal, pide intentarlo más tarde y se cierra con el botón «Entendido»."
 
 evolucion:
-  - fecha: Diciembre de 2023
-    texto: La persona ingresaba cuánto necesitaba y en cuántas cuotas quería pagarlo.
-    datos: [Monto, Cuotas]
-    img: simulador-2023
+  - fecha: "2023"
+    texto: Para simular, bastaba con elegir el monto y el número de cuotas.
+    recortes:
+      - [recorte-2023-monto-cuotas, 470, "Los dos únicos campos del simulador: «¿Cuánto necesitas?» y «¿En cuántas cuotas?»."]
     alto: 1624
-    alt: "Simulador de diciembre de 2023: solo pide el monto y el número de cuotas antes del botón «Simular crédito»."
+    alt: "Simulador de 2023 completo: solo pide el monto y el número de cuotas antes del botón «Simular crédito»."
   - fecha: "2024"
-    texto: El simulador mostraba el monto preaprobado, permitía modificarlo e incorporaba el seguro de cesantía.
-    datos: [Monto preaprobado, Seguro de cesantía]
-    suma: true
-    img: simulador-2024
+    texto: La persona podía ajustar el monto preaprobado y elegir el seguro de cesantía.
+    recortes:
+      - [recorte-2024-oferta, 215, "Mensaje «Crédito preaprobado de $2.500.000», que invita a simular un monto distinto."]
+      - [recorte-2024-seguro, 205, "Casilla «Seguro de cesantía», marcada, con una explicación breve de su cobertura."]
     alto: 1856
-    alt: "Simulador de 2024: destaca el crédito preaprobado sobre el campo de monto, que se puede editar, y agrega la casilla del seguro de cesantía bajo las cuotas."
+    alt: "Simulador de 2024 completo: destaca el crédito preaprobado sobre el campo de monto, que se puede editar, y agrega la casilla del seguro de cesantía bajo las cuotas."
   - fecha: "2025"
-    texto: La pantalla ya incluía el tipo de contrato como dato obligatorio y mostraba el avance de la solicitud.
-    datos: [Tipo de contrato, Avance de la solicitud]
-    suma: true
-    img: simulador-2025
+    texto: El flujo mostraba el avance en cinco pasos y pedía el tipo de contrato.
+    recortes:
+      - [recorte-2025-avance, 123, "Barra de avance con el texto «Paso 1 de 5»."]
+      - [recorte-2025-contrato, 190, "Campo obligatorio «¿Cuál es tu tipo de contrato?»."]
     alto: 2038
-    alt: "Simulador de 2025: una barra indica «Paso 1 de 5» y el tipo de contrato aparece como campo obligatorio después del monto y las cuotas."
-  - fecha: Mayo de 2026
-    texto: Durante la migración de Xamarin a React, adapté la interfaz al nuevo sistema de diseño e incorporé la autorización REDEC para que Caja Los Andes pudiera consultar información financiera en la CMF.
-    datos: [Autorización REDEC]
+    alt: "Simulador de 2025 completo: una barra indica «Paso 1 de 5» y el tipo de contrato aparece como campo obligatorio después del monto y las cuotas."
+  - fecha: "2026"
     cambio: De 5 a 4 pasos
-    suma: true
-    img: simulador-2026
+    texto: La solicitud pasó a cuatro pasos e incorporó la autorización REDEC.
+    recortes:
+      - [recorte-2026-avance, 123, "Barra de avance con el texto «Paso 1 de 4»."]
+      - [recorte-2026-redec, 233, "Casilla «Autorización REDEC», sin marcar, para consultar la información financiera registrada en la CMF."]
     alto: 1760
-    alt: "Simulador de mayo de 2026: la barra indica «Paso 1 de 4»; monto, cuotas y tipo de contrato siguen primero; el seguro de cesantía y la autorización REDEC quedan en tarjetas separadas, cada una con un ícono de información."
+    alt: "Simulador de 2026 completo: la barra indica «Paso 1 de 4»; monto, cuotas y tipo de contrato siguen primero, y el seguro de cesantía y la autorización REDEC quedan en tarjetas separadas."
 
 siguiente:
   titulo: Postcrédito 3R
@@ -102,21 +102,48 @@ siguiente:
   <div class="caso-seccion__intro">
     <h2 class="titulo-caso" id="simulador"><span>02.</span> Cómo cambió el simulador</h2>
     <div class="caso-seccion__texto">
-      <p>Al principio bastaba con indicar el monto y elegir el número de cuotas. Con el tiempo, tuvimos que pedir más información. El desafío fue mantener a la vista las decisiones principales de la simulación a medida que se sumaban requisitos.</p>
+      <p>El desafío fue mantener a la vista las decisiones principales de la simulación a medida que se sumaban requisitos.</p>
     </div>
   </div>
   <ol class="evolucion">
     {% for e in evolucion %}
     <li>
-      <h3 class="titulo-bloque">{{ e.fecha }}</h3>
+      <div class="evolucion__fecha">
+        <h3>{{ e.fecha }}</h3>
+        {% if e.cambio %}<p>{{ e.cambio }}</p>{% endif %}
+      </div>
       <p>{{ e.texto }}</p>
-      <ul class="evolucion__datos" aria-label="{{ 'Cambios' if e.suma else 'Punto de partida' }}">
-        {% for d in e.datos %}<li>{% if e.suma %}<span aria-hidden="true">+ </span>{% endif %}{{ d }}</li>{% endfor %}{% if e.cambio %}<li>{{ e.cambio }}</li>{% endif %}
-      </ul>
-      {{ captura(e.img, e.alt, e.alto) }}
+      <div class="evolucion__recortes">
+        {% for r in e.recortes %}<img src="/img/casos/credito-tapp/{{ r[0] }}.webp" width="718" height="{{ r[1] }}" alt="{{ r[2] }}" loading="lazy" decoding="async">{% endfor %}
+      </div>
     </li>
     {% endfor %}
   </ol>
+  <div class="comparacion">
+    <ul class="comparacion__pantallas" aria-label="Pantallas completas del simulador, de 2023 a 2026">
+      {% for e in evolucion %}
+      <li><img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="Pantalla completa del simulador" loading="lazy" decoding="async"> <span>{{ e.fecha }}</span></li>
+      {% endfor %}
+    </ul>
+    <button class="enlace comparacion__abrir" type="button" aria-haspopup="dialog" data-visor="visor-simulador">Ampliar comparación {{ cheuron() }}</button>
+  </div>
+  <dialog class="visor" id="visor-simulador" aria-labelledby="visor-titulo">
+    <div class="visor__barra">
+      <h2 class="titulo-bloque" id="visor-titulo" tabindex="-1">Comparación del simulador</h2>
+      <button class="btn btn--secundario" type="button" data-cerrar>Cerrar</button>
+      <div class="visor__fechas" role="group" aria-label="Elegir pantalla">
+        {% for e in evolucion %}<button type="button"{% if loop.first %} aria-current="true"{% endif %}>{{ e.fecha }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="visor__pantallas" tabindex="0" role="region" aria-label="Pantallas del simulador">
+      {% for e in evolucion %}
+      <figure>
+        <img src="/img/casos/credito-tapp/simulador-{{ e.fecha }}.webp" width="750" height="{{ e.alto }}" alt="{{ e.alt }}" loading="lazy" decoding="async">
+        <figcaption>{{ e.fecha }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </dialog>
 </section>
 
 <section class="caso-seccion section franja" aria-labelledby="canales">

@@ -54,6 +54,35 @@ if (secciones.length) {
   marcar();
 }
 
+// Visor de imágenes. <dialog> retiene el foco, cierra con Escape y lo devuelve al botón que lo abrió.
+for (const abrir of document.querySelectorAll("[data-visor]")) {
+  const visor = document.getElementById(abrir.dataset.visor);
+  const pantallas = visor.querySelector(".visor__pantallas");
+  const fechas = [...visor.querySelectorAll(".visor__fechas button")];
+  const actual = () => Math.round(pantallas.scrollLeft / pantallas.clientWidth);
+  const mostrar = (i, behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") =>
+    pantallas.scrollTo({ left: Math.max(0, Math.min(i, fechas.length - 1)) * pantallas.clientWidth, top: 0, behavior });
+
+  abrir.addEventListener("click", () => {
+    visor.showModal();
+    visor.querySelector("h2").focus();
+    mostrar(0, "auto");
+  });
+  visor.querySelector("[data-cerrar]").addEventListener("click", () => visor.close());
+  fechas.forEach((fecha, i) => fecha.addEventListener("click", () => mostrar(i)));
+  pantallas.addEventListener("scroll", () => {
+    const i = actual();
+    fechas.forEach((fecha, n) => (n === i ? fecha.setAttribute("aria-current", "true") : fecha.removeAttribute("aria-current")));
+  }, { passive: true });
+  // Con una pantalla a la vez, las flechas laterales pasan a la anterior o la siguiente
+  visor.addEventListener("keydown", (e) => {
+    const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!paso || pantallas.scrollWidth <= pantallas.clientWidth + 1) return;
+    e.preventDefault();
+    mostrar(actual() + paso);
+  });
+}
+
 // Copiar el correo y confirmarlo en una región que leen los lectores de pantalla
 async function copiar(texto) {
   try {
