@@ -157,14 +157,14 @@ main:focus { outline: none; }
   letter-spacing: -.035em;
 }
 .titulo-pagina { font: 700 clamp(44px, 6.2vw, 88px)/1.04 var(--font-display); letter-spacing: -.04em; }
-.titulo-bloque { font: 700 clamp(22px, 1.9vw, 26px)/1.15 var(--font-display); letter-spacing: -.03em; }
+.titulo-bloque { font: 600 clamp(20px, 1.7vw, 24px)/1.25 var(--font-body); letter-spacing: -.01em; }
 .eyebrow { font-weight: 600; font-size: 16px; color: var(--texto-secundario); }
 .nota { font-size: 15px; }
 
 /* Textos de proyecto (Home y listado) */
 .proyecto__info { display: grid; gap: 8px; justify-items: start; }
 .proyecto__categoria { font: 600 15px/1.4 var(--font-body); }
-.proyecto__titulo { font: 700 clamp(27px, 2.6vw, 36px)/1.08 var(--font-display); letter-spacing: -.035em; }
+.proyecto__titulo { font: 700 clamp(30px, 2.8vw, 40px)/1.08 var(--font-display); letter-spacing: -.035em; }
 .proyecto__empresa { font-weight: 600; }
 .proyecto__desc { max-width: 46ch; }
 .enlace--tarjeta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -197,7 +197,7 @@ main:focus { outline: none; }
 /* 1.52em iguala el ancho de "Vinet" con el de "Catalina", como en Figma */
 .nombre__2 b { font-weight: 800; font-size: 1.52em; line-height: .88; }
 .nombre .asterisco { width: .86em; height: .86em; margin-top: .1em; }
-.hero__titular { font: 700 clamp(28px, 3.1vw, 44px)/1.1 var(--font-display); letter-spacing: -.035em; margin-top: clamp(24px, 2.6vw, 36px); }
+.hero__titular { font: 700 clamp(28px, 2.8vw, 40px)/1.08 var(--font-display); letter-spacing: -.035em; margin-top: clamp(24px, 2.6vw, 36px); }
 .hero__titular span { display: block; }
 .hero__bio {
   display: grid;
@@ -228,7 +228,7 @@ main:focus { outline: none; }
 }
 .proyecto__visual { flex: 1; }
 .proyecto--credito { grid-column: span 7; grid-row: span 2; background: var(--texto); color: var(--sobre-oscuro); }
-.proyecto--credito .proyecto__titulo { color: var(--acento); font-size: clamp(32px, 3.9vw, 54px); }
+.proyecto--credito .proyecto__titulo { color: var(--acento); font-size: clamp(32px, 3.8vw, 52px); }
 .proyecto--credito .cheuron { color: var(--acento); }
 .proyecto--postcredito { grid-column: span 5; background: var(--concreto); }
 .proyecto--webpay { grid-column: span 5; background: var(--acento); }
@@ -294,7 +294,7 @@ main:focus { outline: none; }
 .linea li:last-child { padding-bottom: 0; }
 .linea li:last-child::before { display: none; }
 .linea .linea__empresa::after { background: var(--acento); border-color: var(--acento); }
-.linea b { font: 700 clamp(21px, 1.9vw, 26px)/1.2 var(--font-display); letter-spacing: -.03em; }
+.linea b { font: 600 clamp(20px, 1.7vw, 24px)/1.25 var(--font-body); letter-spacing: -.01em; }
 .linea span { font-size: 16px; line-height: 1.4; color: var(--oscuro-texto); }
 
 /* Mi enfoque */
@@ -336,7 +336,7 @@ main:focus { outline: none; }
   align-items: center;
   background: var(--acento);
 }
-.contacto__titulo { display: flex; align-items: center; gap: .16em; font: 700 clamp(38px, 6vw, 86px)/1.04 var(--font-display); letter-spacing: -.045em; }
+.contacto__titulo { display: flex; align-items: center; gap: .16em; font: 700 clamp(38px, 6.1vw, 88px)/1.04 var(--font-display); letter-spacing: -.045em; }
 .contacto__titulo .asterisco { width: .72em; height: .72em; background: var(--texto); color: var(--acento); }
 .contacto__acciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .contacto .btn { justify-content: space-between; min-height: 56px; padding-inline: 20px; }
