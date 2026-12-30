@@ -1,0 +1,115 @@
+---
+layout: layouts/caso.njk
+permalink: /casos/webpay/
+title: QR Directo en Webpay — Catalina Vinet
+description: "Caso de estudio: cómo incorporamos las transferencias mediante QR a Webpay, con un taller, prototipos y pruebas con usuarios."
+
+antetitulo: 02 / Transbank
+titular: QR Directo en Webpay
+bajada: Negocio nos pidió incorporar las transferencias mediante QR a Webpay. El desafío era que las personas pudieran reconocer cuándo estaba disponible esta opción y con qué aplicación podían pagar.
+datos:
+  - [Rol, UX/UI Designer]
+  - [Periodo, 2022–2023]
+  - [Alcance, "Taller, prototipos y pruebas con usuarios"]
+  - [Estado, "Flujo de MVP aprobado, sin lanzamiento a producción"]
+
+hallazgos:
+  - titulo: ¿Banner o botón?
+    observacion: Algunas personas dudaban si Onepay era un banner o un botón.
+    propuesta: Rediseñarlo como una opción seleccionable y acompañarlo con una instrucción.
+    alto: 238
+    altProbada: "Versión probada: el logo de Onepay solo, dentro de un recuadro con borde celeste."
+    altPropuesta: "Versión propuesta: Onepay como opción de una lista, bajo la instrucción «Selecciona la App de tu billetera»."
+  - titulo: El punto verde
+    observacion: Algunas personas solo asociaban el punto verde con las billeteras compatibles después de releer la explicación.
+    propuesta: Separar Onepay de las demás billeteras y dar instrucciones para cada grupo.
+    alto: 523
+    altProbada: "Versión probada: Onepay arriba y, bajo «Otras billeteras digitales», la explicación del punto verde y la billetera Mi Pago marcada con ese punto."
+    altPropuesta: "Versión propuesta: Onepay con su propia instrucción y, separadas, las billeteras que aceptan Transferencia QR."
+
+siguiente:
+  titulo: Postcrédito 3R
+  url: /casos/postcredito-3r/
+---
+{% from "componentes.njk" import captura %}
+
+<figure class="figura section">
+  <div class="lienzo lienzo--neutro lienzo--webpay">
+    {{ captura("webpay/seleccion-desktop", "Webpay en computador: a la izquierda se elige entre tarjetas y Onepay, otras billeteras y Transferencia QR; a la derecha está el código para escanear y las billeteras compatibles.", 1632, 1256, "a", false) }}
+    {{ captura("webpay/billeteras-movil", "Webpay en el teléfono: Mi Pago y Scotiabank GO como billeteras para Transferencia QR.", 750, 1184, "b", false) }}
+  </div>
+  <figcaption>Selección del medio de pago en desktop y billeteras compatibles en el teléfono. Los códigos y el nombre del comercio se reemplazaron.</figcaption>
+</figure>
+
+<section class="bloque section" aria-labelledby="escenarios">
+  <div class="par">
+    <h2 class="t-h2" id="escenarios">Dos escenarios de pago</h2>
+    <p>Las opciones visibles dependían de lo que aceptaba cada comercio. Diseñamos ambos escenarios también para el navegador del teléfono.</p>
+  </div>
+  <div class="escenarios">
+    <article>
+      <div class="lienzo lienzo--escenario">{{ captura("webpay/tarjetas-y-transferencias", "Pantalla «Selecciona un medio de pago» con dos opciones: Tarjetas, y Onepay, otras billeteras digitales y Transferencia QR.", 675, 929) }}</div>
+      <h3 class="t-h3">Tarjetas y transferencias</h3>
+      <p>La pantalla mostraba dos caminos: pagar con tarjeta, o con Onepay, otras billeteras y Transferencia QR.</p>
+    </article>
+    <article>
+      <div class="lienzo lienzo--neutro lienzo--escenario">{{ captura("webpay/solo-transferencias", "Pantalla «Selecciona el medio de pago» con una sola opción: Transferencia QR con billeteras digitales.", 675, 929) }}</div>
+      <h3 class="t-h3">Solo transferencias</h3>
+      <p>Transferencia QR era la única opción, y la instrucción pasaba de «Selecciona un medio de pago» a «Selecciona el medio de pago».</p>
+    </article>
+  </div>
+</section>
+
+<section class="bloque bloque--seguido section" aria-labelledby="taller">
+  <div class="par linea">
+    <h2 class="t-h2" id="taller">Trabajo compartido</h2>
+    <div class="parrafos">
+      <p class="lead">Junto con otro diseñador preparé y facilité un taller con stakeholders, con apoyo de nuestra líder de diseño.</p>
+      <p>Exploramos cómo explicar QR Directo, organizar los medios de pago y mostrar qué billeteras eran compatibles. Después analizamos las propuestas y trabajamos en los prototipos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloque section" aria-labelledby="pruebas">
+  <div class="par linea">
+    <h2 class="t-h2" id="pruebas">Pruebas con usuarios</h2>
+    <p>En las pruebas moderadas nos turnábamos para conducir cada sesión y tomar notas. También distribuimos encuestas mediante formularios que compartimos por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="bloque hallazgos section" aria-labelledby="hallazgos">
+  <h2 class="t-h2" id="hallazgos">Qué observamos y qué propusimos</h2>
+  {% for h in hallazgos %}
+  <article class="hallazgo linea">
+    <h3 class="t-h3 hallazgo__titulo"><span>{{ loop.index }}</span> {{ h.titulo }}</h3>
+    <div class="hallazgo__observacion"><h4 class="rotulo">Observación</h4><p>{{ h.observacion }}</p></div>
+    <div class="hallazgo__propuesta"><h4 class="rotulo">Propuesta</h4><p>{{ h.propuesta }}</p></div>
+    <figure class="hallazgo__antes">
+      <figcaption>Versión probada</figcaption>
+      <div class="recorte recorte--neutro">{{ captura("webpay/hallazgo-" + loop.index + "-probada", h.altProbada, 712, h.alto) }}</div>
+    </figure>
+    <figure class="hallazgo__despues">
+      <figcaption>Versión propuesta</figcaption>
+      <div class="recorte">{{ captura("webpay/hallazgo-" + loop.index + "-propuesta", h.altPropuesta, 712, h.alto) }}</div>
+    </figure>
+  </article>
+  {% endfor %}
+  <aside class="destacado" aria-labelledby="nombre">
+    <h3 class="t-h3" id="nombre">Una nota sobre el nombre</h3>
+    <div class="destacado__fila">
+      <div><h4>Observación</h4><p>Algunas personas asociaban «Transferencia QR» con una transferencia bancaria tradicional. Otras esperaban ver el código de inmediato.</p></div>
+      <div><h4>Propuesta del equipo</h4><p>Sugerimos «Transferencia digital» o «Transferencia con billeteras».</p></div>
+      <div><h4>Decisión</h4><p>Negocio mantuvo el nombre original.</p></div>
+    </div>
+  </aside>
+</section>
+
+<section class="bloque section" aria-labelledby="limites">
+  <div class="par linea">
+    <h2 class="t-h2" id="limites">Diseñar dentro de los límites</h2>
+    <div class="parrafos">
+      <p class="lead">Este proyecto me enseñó que algunas oportunidades que aparecen en una investigación quedan fuera del margen de decisión del equipo de diseño.</p>
+      <p>Con el nombre del medio de pago ya definido, aprendí a buscar dónde podía aportar claridad desde la interfaz. Hoy involucraría a los distintos equipos desde las primeras exploraciones para identificar antes esas restricciones.</p>
+    </div>
+  </div>
+</section>

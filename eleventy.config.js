@@ -5,6 +5,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/img");
   eleventyConfig.addPassthroughCopy("src/js");
+  eleventyConfig.addPassthroughCopy("src/fonts");
 
   // Ajusta las rutas que empiezan con "/" si el sitio vive en una subcarpeta
   // (por ejemplo GitHub Pages en usuario.github.io/portafolio/)

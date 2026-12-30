@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+permalink: /sobre-mi/
+title: Sobre mí — Catalina Vinet
+description: Catalina Vinet, diseñadora industrial de formación y especialista en UX/UI. Trayectoria, comunidad, docencia y vida fuera del diseño.
+nav: sobre-mi
+---
+{% from "componentes.njk" import enlace, foto %}
+
+<section class="perfil section" aria-labelledby="t-perfil">
+  <h1 class="t-h1" id="t-perfil">Sobre mí</h1>
+  <p class="lead">Soy diseñadora industrial de formación. Comencé mi carrera diseñando mobiliario para el retail en una empresa familiar. Durante ocho años fui asumiendo distintas responsabilidades en fabricación, logística, marketing y gestión comercial.</p>
+  <div class="desplazada perfil__retrato">{{ foto(fotos.retratoSobreMi, "foto--byn") }}</div>
+  <div class="perfil__resto parrafos">
+    <p>Más adelante fundé mi propio emprendimiento de diseño y decoración, con el que llegué a generar trabajo para alrededor de 15 personas mayores, desarrollando productos a partir de sus habilidades y conocimientos.</p>
+    <p>Después de una etapa en la industria de la construcción, en 2020 decidí volver al diseño y me especialicé en UX/UI a través de un bootcamp de Talento Digital para Chile.</p>
+    <p>Desde entonces he trabajado en productos digitales para comercio electrónico, medios de pago y servicios financieros, en empresas como Transbank, TAPP y Caja Los Andes.</p>
+    <p>En 2025 complementé mi formación con un diplomado en Diseño de Servicios en la Pontificia Universidad Católica de Chile.</p>
+    {% if site.cv %}{{ enlace("Ver currículum", site.cv, "ne", true) }}{% endif %}
+  </div>
+</section>
+
+<section class="compartir section" aria-labelledby="t-compartir">
+  <div class="compartir__fotos">
+    <div class="desplazada desplazada--lavanda compartir__comunidad">{{ foto(fotos.comunidad) }}</div>
+    {{ foto(fotos.docencia, "compartir__docencia") }}
+  </div>
+  <div class="compartir__texto">
+    <h2 class="t-h2" id="t-compartir">Compartir y aprender</h2>
+    <div class="parrafos compartir__p1">
+      <p>Durante tres años fui mentora en +Mujeres en UX y en 2025 asumí como líder LATAM de la comunidad.</p>
+      <p>También he sido docente en INACAP y facilitadora de bootcamps de UX/UI en la Universidad del Desarrollo.</p>
+    </div>
+    <div class="parrafos compartir__p2">
+      <p>Actualmente estoy profundizando en el uso de inteligencia artificial y agentes de IA aplicados al diseño de productos digitales.</p>
+      <p>Este portafolio también ha sido parte de ese aprendizaje. Utilicé herramientas como ChatGPT y Claude para explorar alternativas visuales, revisar contenidos y experimentar con nuevas formas de trabajar en Figma. Las decisiones de diseño, la dirección visual y la selección de contenidos estuvieron a mi cargo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fuera section" aria-labelledby="t-fuera">
+  <div class="fuera__composicion">
+    <div class="fuera__texto">
+      <h2 class="t-h2" id="t-fuera">Fuera del diseño</h2>
+      <div class="parrafos">
+        <p>Disfruto andar en bicicleta, pintar y salir con mi cámara. También participo en salidas de observación de aves con un grupo local.</p>
+        <p>Me gusta estar al aire libre y descubrir nuevos lugares.</p>
+      </div>
+    </div>
+    <div class="fuera__fotos">
+      {{ foto(fotos.bicicleta, "fuera__bici") }}
+      {{ foto(fotos.pintura, "fuera__pintura") }}
+      {{ foto(fotos.aves, "fuera__aves") }}
+    </div>
+  </div>
+</section>

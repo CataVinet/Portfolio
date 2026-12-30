@@ -2,30 +2,37 @@
 layout: layouts/base.njk
 nav: caso
 ---
-{% from "componentes.njk" import boton %}
+{% from "componentes.njk" import enlace, volver, ficha %}
 
-<header class="caso-encabezado section">
-  <nav aria-label="Ruta">
-    <ol class="ruta">
-      <li><a href="/proyectos/">Proyectos</a></li>
-      <li aria-current="page">{{ titular }}</li>
-    </ol>
-  </nav>
-  <div class="caso-encabezado__fila">
+<header class="apertura section">
+  {{ volver() }}
+  <div class="par">
     <div>
-      <h1 class="titulo-pagina">{{ titular }}</h1>
-      <p class="eyebrow">{{ eyebrow }}</p>
+      <p class="rotulo">{{ antetitulo }}</p>
+      <h1 class="t-h1">{{ titular }}</h1>
     </div>
-    <div>
-      <p class="caso-encabezado__bajada">{{ bajada }}</p>
-      <p class="eyebrow">{{ autoria }}</p>
-    </div>
+    <p class="lead">{{ bajada }}</p>
   </div>
+  {{ ficha(datos) }}
 </header>
 
 {{ content | safe }}
 
-<nav class="nav-casos section" aria-label="Casos">
-  {{ boton("Todos los proyectos", "/proyectos/", "secundario") }}
-  {% if siguiente %}{{ boton("Siguiente: " + siguiente.titulo, siguiente.url, "acento") }}{% endif %}
+<nav class="siguiente section" aria-label="Casos">
+  <div class="siguiente__fila linea">
+    {% if siguiente %}
+    <div>
+      <p class="rotulo">Siguiente proyecto</p>
+      <p class="t-h2">{{ siguiente.titulo }}</p>
+      {{ enlace("Ver caso", siguiente.url, "ne", false, siguiente.titulo) }}
+    </div>
+    {{ volver("Volver a Proyectos") }}
+    {% else %}
+    <div>
+      <p class="rotulo">Volver a</p>
+      <p class="t-h2">Proyectos</p>
+      {{ enlace("Ver todos los proyectos", "/#proyectos") }}
+    </div>
+    {% endif %}
+  </div>
 </nav>

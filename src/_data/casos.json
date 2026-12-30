@@ -1,100 +1,26 @@
 [
   {
     "id": "credito",
-    "destacado": true,
-    "categoria": "Servicios financieros",
-    "titulo": "Crédito digital",
+    "numero": "01",
     "empresa": "TAPP · Caja Los Andes",
-    "descripcion": "Diseñé el flujo de crédito, desde la simulación hasta la firma electrónica.",
-    "url": "/casos/credito-digital-tapp/",
-    "imagenes": [
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Imagen pendiente: simulación",
-        "etiquetaCorta": "Simulación"
-      },
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Imagen pendiente: firma",
-        "etiquetaCorta": "Firma"
-      }
-    ]
-  },
-  {
-    "id": "postcredito",
-    "destacado": true,
-    "categoria": "Servicios financieros",
-    "titulo": "Postcrédito 3R",
-    "empresa": "Caja Los Andes",
-    "descripcion": "Diseñé los flujos para reprogramar, repactar y refinanciar créditos.",
-    "url": "/casos/postcredito-3r/",
-    "enPreparacion": true,
-    "bajada": "Una nueva experiencia digital para reprogramar, repactar y refinanciar créditos.",
-    "imagenes": [
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Imagen pendiente: Postcrédito 3R"
-      }
-    ]
+    "titulo": "Crédito digital",
+    "descripcion": "Diseño del flujo de crédito digital, desde la simulación hasta la firma electrónica y contratación.",
+    "url": "/casos/credito-digital-tapp/"
   },
   {
     "id": "webpay",
-    "destacado": true,
-    "categoria": "Medios de pago",
-    "titulo": "Webpay",
+    "numero": "02",
     "empresa": "Transbank",
-    "descripcion": "Realicé pruebas con usuarios para detectar dificultades al pagar con Webpay.",
-    "url": "/casos/webpay/",
-    "enPreparacion": true,
-    "bajada": "Mejorar la experiencia de pago online, reduciendo fricciones y facilitando las transacciones.",
-    "imagenes": [
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Imagen pendiente: Webpay"
-      }
-    ]
+    "titulo": "Webpay",
+    "descripcion": "Investigación con usuarios y diseño de experiencias de pago digital.",
+    "url": "/casos/webpay/"
   },
   {
-    "id": "mercadito",
-    "destacado": true,
-    "categoria": "E-commerce",
-    "titulo": "El Mercadito Nacional",
-    "empresa": "",
-    "descripcion": "Rediseñé la interfaz de compra y el checkout de la tienda online.",
-    "url": "https://www.behance.net/gallery/116202129/REDISENO-UI-EL-MERCADITO-NACIONAL",
-    "externo": "Behance",
-    "imagenes": [
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Imagen pendiente: tienda en escritorio"
-      },
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Checkout"
-      }
-    ]
-  },
-  {
-    "id": "tarjetas",
-    "destacado": false,
-    "categoria": "Servicios financieros",
-    "titulo": "Tarjetas TAPP",
-    "empresa": "TAPP",
-    "descripcion": "El ciclo completo de una tarjeta: solicitud, fabricación, despacho, seguimiento y bloqueo.",
-    "url": "/casos/tarjetas-tapp/",
-    "enPreparacion": true,
-    "imagenes": [
-      {
-        "src": "",
-        "alt": "",
-        "etiqueta": "Imagen pendiente: seguimiento de tarjeta"
-      }
-    ]
+    "id": "postcredito",
+    "numero": "03",
+    "empresa": "Caja Los Andes",
+    "titulo": "Postcrédito 3R",
+    "descripcion": "Diseño de los flujos de reprogramación, repactación y refinanciamiento de créditos.",
+    "url": "/casos/postcredito-3r/"
   }
 ]

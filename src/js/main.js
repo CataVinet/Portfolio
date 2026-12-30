@@ -1,85 +1,68 @@
+// Diálogos (menú, visor y modales). <dialog> retiene el foco, cierra con Escape y lo devuelve al control que lo abrió.
+function abrir(dialogo, control) {
+  dialogo.showModal();
+  control.setAttribute("aria-expanded", "true");
+  dialogo.addEventListener("close", () => control.setAttribute("aria-expanded", "false"), { once: true });
+}
+for (const boton of document.querySelectorAll("dialog [data-cerrar]")) {
+  boton.addEventListener("click", () => boton.closest("dialog").close());
+}
+
 // Menú en pantallas pequeñas
-const boton = document.querySelector(".nav__boton");
 const menu = document.getElementById("menu");
-
-function abrirMenu(abierto) {
-  boton.setAttribute("aria-expanded", String(abierto));
-  boton.querySelector("span").textContent = abierto ? "Cerrar" : "Menú";
-  menu.classList.toggle("abierto", abierto);
-}
-
-boton.addEventListener("click", () => abrirMenu(boton.getAttribute("aria-expanded") !== "true"));
+const botonMenu = document.querySelector(".nav__boton");
+botonMenu.addEventListener("click", () => abrir(menu, botonMenu));
 menu.addEventListener("click", (e) => {
-  if (e.target.closest("a")) abrirMenu(false);
+  if (e.target.closest("a")) menu.close();
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menu.classList.contains("abierto")) {
-    abrirMenu(false);
-    boton.focus();
-  }
-});
-// Al salir del menú con el teclado se cierra, para que no tape el elemento enfocado
-document.querySelector(".nav").addEventListener("focusout", (e) => {
-  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) abrirMenu(false);
-});
+// Si la ventana se agranda, el menú de escritorio reemplaza al diálogo
+matchMedia("(min-width: 641px)").addEventListener("change", (e) => e.matches && menu.close());
 
-// Sección activa en la Home: la última que cruzó el 40 % superior de la ventana.
-// Las secciones sin enlace propio (Mi enfoque, Compartir) mantienen activa la anterior.
-const secciones = [...menu.querySelectorAll("a")]
-  .map((enlace) => ({ enlace, seccion: document.getElementById(enlace.hash.slice(1)) }))
-  .filter(({ seccion }) => seccion);
-
-if (secciones.length) {
-  const marcar = () => {
-    const alFinal = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    const activa = alFinal
-      ? secciones.at(-1)
-      : secciones.findLast(({ seccion }) => seccion.getBoundingClientRect().top <= innerHeight * 0.4) ?? secciones[0];
-    for (const s of secciones) {
-      if (s === activa) s.enlace.setAttribute("aria-current", "location");
-      else s.enlace.removeAttribute("aria-current");
-    }
-  };
-  let pendiente = false;
-  const programar = () => {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(() => {
-      pendiente = false;
-      marcar();
-    });
-  };
-  addEventListener("scroll", programar, { passive: true });
-  addEventListener("resize", programar);
-  marcar();
+// Modales: también se cierran al pulsar fuera
+for (const control of document.querySelectorAll("[data-modal]")) {
+  const modal = document.getElementById(control.dataset.modal);
+  control.addEventListener("click", () => abrir(modal, control));
+  modal.addEventListener("click", (e) => {
+    if (e.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+  });
 }
 
-// Visor de imágenes. <dialog> retiene el foco, cierra con Escape y lo devuelve al botón que lo abrió.
-for (const abrir of document.querySelectorAll("[data-visor]")) {
-  const visor = document.getElementById(abrir.dataset.visor);
-  const pantallas = visor.querySelector(".visor__pantallas");
-  const fechas = [...visor.querySelectorAll(".visor__fechas button")];
-  const actual = () => Math.round(pantallas.scrollLeft / pantallas.clientWidth);
-  const mostrar = (i, behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") =>
-    pantallas.scrollTo({ left: Math.max(0, Math.min(i, fechas.length - 1)) * pantallas.clientWidth, top: 0, behavior });
+// Visor: las cuatro pantallas juntas en desktop; de a una, con anterior y siguiente, en tablet y mobile
+for (const control of document.querySelectorAll("[data-visor]")) {
+  const visor = document.getElementById(control.dataset.visor);
+  const deAUna = matchMedia("(max-width: 1023px)");
+  const pantallas = [...visor.querySelectorAll("figure")];
+  const estado = visor.querySelector(".visor__actual");
+  const pasos = [...visor.querySelectorAll("[data-paso]")];
+  let actual = 0;
 
-  abrir.addEventListener("click", () => {
-    visor.showModal();
-    visor.querySelector("h2").focus();
-    mostrar(0, "auto");
+  const mostrar = (i) => {
+    actual = i;
+    pantallas.forEach((p, n) => p.classList.toggle("actual", n === i));
+    estado.innerHTML = `<b>${pantallas[i].dataset.fecha}</b> ${i + 1} de ${pantallas.length}`;
+    for (const paso of pasos) {
+      const destino = pantallas[i + Number(paso.dataset.paso)];
+      // Al llegar a un extremo el botón desaparece: el foco pasa al otro para no perderse
+      if (!destino && paso === document.activeElement) pasos.find((p) => p !== paso).focus();
+      paso.disabled = !destino;
+      paso.querySelector("[data-destino]").textContent = destino?.dataset.fecha ?? "";
+    }
+    visor.querySelector(".visor__pantallas").scrollTop = 0;
+  };
+
+  mostrar(0);
+  control.addEventListener("click", () => {
+    mostrar(0);
+    abrir(visor, control);
   });
-  visor.querySelector("[data-cerrar]").addEventListener("click", () => visor.close());
-  fechas.forEach((fecha, i) => fecha.addEventListener("click", () => mostrar(i)));
-  pantallas.addEventListener("scroll", () => {
-    const i = actual();
-    fechas.forEach((fecha, n) => (n === i ? fecha.setAttribute("aria-current", "true") : fecha.removeAttribute("aria-current")));
-  }, { passive: true });
-  // Con una pantalla a la vez, las flechas laterales pasan a la anterior o la siguiente
+  for (const paso of pasos) paso.addEventListener("click", () => mostrar(actual + Number(paso.dataset.paso)));
   visor.addEventListener("keydown", (e) => {
     const paso = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!paso || pantallas.scrollWidth <= pantallas.clientWidth + 1) return;
+    if (!paso || !deAUna.matches || !pantallas[actual + paso]) return;
     e.preventDefault();
-    mostrar(actual() + paso);
+    mostrar(actual + paso);
   });
 }
 

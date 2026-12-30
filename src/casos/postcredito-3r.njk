@@ -1,0 +1,122 @@
+---
+layout: layouts/caso.njk
+permalink: /casos/postcredito-3r/
+title: Postcrédito 3R — Catalina Vinet
+description: "Caso de estudio: diseño de la experiencia para reprogramar, repactar y refinanciar créditos en TAPP."
+
+antetitulo: 03 / Caja Los Andes · Experiencia en TAPP
+titular: Postcrédito 3R
+bajada: Reprogramar, repactar y refinanciar eran gestiones que las personas realizaban presencialmente con un ejecutivo. El encargo fue llevarlas a los canales digitales de TAPP y Caja Los Andes. Mi responsabilidad fue diseñar la experiencia en TAPP.
+datos:
+  - [Rol, UX/UI Designer en TAPP]
+  - [Alcance, "Flujos de reprogramación, repactación y refinanciamiento"]
+  - [Estado, Diseño entregado a desarrollo. En pausa cuando dejé la empresa]
+
+recorridos:
+  - id: reprogramar
+    titulo: Reprogramar
+    texto: Seleccionar un crédito y reorganizar las cuotas pendientes.
+    pie: Elegir el crédito
+    alt: "Lista para elegir el crédito que se quiere reprogramar, con el valor de cada cuota y las cuotas en mora, por vencer y pendientes."
+  - id: repactar
+    titulo: Repactar
+    texto: Reunir créditos en mora en un crédito nuevo para regularizar la deuda.
+    pie: Elegir las cuotas del nuevo crédito
+    alt: "Total a repactar y campo «¿En cuántas cuotas quieres pagar?»."
+  - id: refinanciar
+    titulo: Refinanciar
+    texto: Unificar créditos vigentes y, cuando hubiera cupo, solicitar un monto adicional.
+    pie: Pedir un monto adicional, si había cupo
+    alt: "Total a refinanciar y campo «¿Qué monto adicional deseas?»."
+
+modales:
+  - id: repactar
+    titulo: ¿Qué es repactar?
+    alt: "Es reunir tus créditos en mora en un solo crédito nuevo, para que puedas regularizar tu deuda y mantener tus pagos al día. Consolidas las cuotas morosas. Reemplazas tus créditos en mora por uno nuevo. Ordenas tus pagos."
+  - id: refinanciar
+    titulo: ¿Qué es refinanciar?
+    alt: "Es la opción de unir tus créditos vigentes en un nuevo crédito, con la posibilidad de pedir dinero adicional. Unificas tus créditos vigentes. Puedes pedir dinero extra. Comienzas con un nuevo crédito."
+---
+{% from "componentes.njk" import captura, icono, cerrar %}
+
+<figure class="figura section">
+  <div class="lienzo lienzo--3r">
+    <div class="a">
+      {{ captura("postcredito-3r/mis-creditos", "Pantalla «Mis créditos» de TAPP: el acceso «Reorganiza tu crédito» aparece destacado sobre la lista de créditos.", 685, 1242, "telefono", false) }}
+      <span class="marco" aria-hidden="true"></span>
+    </div>
+    {{ captura("postcredito-3r/reorganiza", "Acceso «Reorganiza tu crédito» ampliado: «Nuevas formas de ajustar tu crédito según tus necesidades», con el botón «Ver opciones».", 1200, 442, "resaltada b", false) }}
+  </div>
+  <figcaption>«Mis créditos» en TAPP y el acceso a «Reorganiza tu crédito». Los números de crédito se reemplazaron.</figcaption>
+</figure>
+
+<section class="bloque section" aria-labelledby="reglas">
+  <div class="par">
+    <h2 class="t-h2" id="reglas">De las reglas a los recorridos</h2>
+    <div class="parrafos">
+      <p class="lead">Negocio me entregó una matriz que utilicé para diseñar los flujos.</p>
+      <p>A medida que se definían las condiciones de cada alternativa, tuve que revisar pantallas, explicar qué cambiaba y coordinar la propuesta con el equipo de Caja para mantener una experiencia coherente en ambos canales.</p>
+    </div>
+  </div>
+  <figure class="figura">
+    <div class="esquema">
+      <div class="esquema__inicio"><p class="t-h3">Mis créditos</p><p>Punto de entrada</p></div>
+      <ul role="list">
+        <li><p>Si había una alternativa disponible</p>{{ icono("este") }}<div><p class="t-h3">Reorganiza tu crédito</p><p>Aparecía el acceso para revisar opciones.</p></div></li>
+        <li><p>Si ninguna aplicaba</p>{{ icono("este") }}<div class="esquema__neutro"><p class="t-h3">Los créditos habituales</p><p>La sección los seguía mostrando.</p></div></li>
+      </ul>
+    </div>
+    <figcaption>La alternativa dependía de las condiciones de los créditos y del cupo disponible.</figcaption>
+  </figure>
+</section>
+
+<section class="bloque section" aria-labelledby="recorridos">
+  <h2 class="t-h2" id="recorridos">Tres recorridos</h2>
+  <div class="recorridos">
+    {% for r in recorridos %}
+    <article class="linea">
+      <div><h3 class="t-h3">{{ r.titulo }}</h3><p>{{ r.texto }}</p></div>
+      <figure class="figura">
+        <div class="recorte">{{ captura("postcredito-3r/control-" + r.id, r.alt, 715, 458) }}</div>
+        <figcaption>{{ r.pie }}</figcaption>
+      </figure>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloque section" aria-labelledby="ayuda">
+  <div class="ayuda">
+    <div>
+      <h2 class="t-h2" id="ayuda">Ayuda en el momento de decidir</h2>
+      <p>Propuse incorporar un ícono de información en cada flujo. Quien necesitaba entender la alternativa podía consultar una explicación ilustrada y volver al mismo punto. Así evitábamos sumar un paso obligatorio para todas las personas.</p>
+      <div class="ayuda__mas solo-js">
+        {% for m in modales %}<button class="enlace" type="button" aria-haspopup="dialog" data-modal="modal-{{ m.id }}"><span>{{ m.titulo }}</span>{{ icono("ne") }}</button>{% endfor %}
+      </div>
+    </div>
+    <div class="lienzo lienzo--ayuda">
+      {{ captura("postcredito-3r/reprogramar", "Pantalla «Reprogramar» de TAPP, con un ícono de información en la esquina superior derecha.", 800, 747, "a") }}
+      {{ captura("postcredito-3r/que-es-reprogramar", "Explicación que se abre desde el ícono: «¿Qué es reprogramar? Reorganiza tus cuotas pendientes para facilitar tus pagos», con el botón «Entendido».", 600, 848, "resaltada b") }}
+      <span class="ayuda__marca" aria-hidden="true"></span><span class="ayuda__conector" aria-hidden="true"></span>
+    </div>
+  </div>
+  {% for m in modales %}
+  <dialog class="modal" id="modal-{{ m.id }}" aria-labelledby="titulo-{{ m.id }}">
+    <div class="modal__barra"><h3 id="titulo-{{ m.id }}">{{ m.titulo }}</h3>{{ cerrar("data-cerrar autofocus") }}</div>
+    <div class="modal__cuerpo">
+      {{ captura("postcredito-3r/que-es-" + m.id, m.alt, 840, 1304) }}
+      <button type="button" data-cerrar aria-label="Entendido, cerrar"></button>
+    </div>
+  </dialog>
+  {% endfor %}
+</section>
+
+<section class="bloque section" aria-labelledby="aprendi">
+  <div class="par linea">
+    <h2 class="t-h2" id="aprendi">Lo que aprendí</h2>
+    <div class="parrafos">
+      <p class="lead">Lo más difícil fue traducir reglas que seguían cambiando a decisiones concretas en pantalla y explicar la propuesta a equipos que trabajaban de formas distintas.</p>
+      <p>Entregué el diseño a desarrollo. Cuando dejé la empresa, el proyecto estaba en pausa.</p>
+    </div>
+  </div>
+</section>
