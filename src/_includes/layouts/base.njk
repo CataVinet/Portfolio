@@ -1,4 +1,10 @@
-{%- from "componentes.njk" import asterisco, boton -%}
+{%- from "componentes.njk" import icono, cerrar -%}
+{%- macro enlacesNav(nav, cv) %}
+<li><a href="/#proyectos">Proyectos</a></li>
+<li><a href="/sobre-mi/"{% if nav == "sobre-mi" %} aria-current="page"{% endif %}>Sobre mí</a></li>
+{% if cv %}<li><a href="{{ cv }}" target="_blank" rel="noopener">CV<span class="solo-lector"> (abre en otra pestaña)</span></a></li>{% endif %}
+<li><a href="#contacto">Contacto</a></li>
+{% endmacro -%}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,12 +12,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title }}</title>
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
-  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#fcfaf7">
+  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23b8cb18'/%3E%3Cpath d='M50 22v56M22 50h56M30 30l40 40M70 30 30 70' stroke='%23242624' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 58'%3E%3Cpath fill='%23e2480c' d='M32.75 0v19.947L46.849 5.849l5.302 5.302L38.053 25.25H58v7.5H38.053l14.098 14.099-5.302 5.302L32.75 38.053V58h-7.5V38.053L11.151 52.151l-5.302-5.302L19.947 32.75H0v-7.5h19.947L5.849 11.151l5.302-5.302L25.25 19.947V0z'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add("js")</script>
   <script src="/js/main.js" defer></script>
 </head>
@@ -21,19 +26,19 @@
 
   <header class="nav">
     <div class="nav__fila section">
-      <a href="/#inicio" class="nav__logo" aria-label="{{ site.nombre }}, ir al inicio">{{ site.nombre }} {{ asterisco() }}</a>
-      <button class="nav__boton" type="button" aria-expanded="false" aria-controls="menu">
-        <span>Menú</span>
-        <svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 2h20M8 12h13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-      <nav class="nav__enlaces" id="menu" aria-label="Principal">
-        <a href="/#inicio"{% if nav == "home" %} aria-current="location"{% endif %}>Inicio</a>
-        <a href="/#proyectos"{% if nav == "proyectos" or nav == "caso" %} aria-current="true"{% endif %}>Proyectos</a>
-        <a href="/#sobre-mi">Sobre mí</a>
-        <a href="/#contacto">Contacto</a>
-      </nav>
+      <a href="/" class="marca"{% if nav == "home" %} aria-current="page"{% endif %}>{{ icono("asterisco", "asterisco") }} {{ site.nombre }}</a>
+      <nav class="nav__enlaces" aria-label="Principal"><ul>{{ enlacesNav(nav, site.cv) }}</ul></nav>
+      <button class="nav__boton" type="button" aria-label="Abrir menú" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">{{ icono("menu", "nav__icono") }}</button>
     </div>
   </header>
+
+  <dialog class="menu" id="menu" aria-label="Menú">
+    <div class="menu__barra">
+      <a href="/" class="marca">{{ icono("asterisco", "asterisco") }} {{ site.nombre }}</a>
+      {{ cerrar("data-cerrar autofocus") }}
+    </div>
+    <nav aria-label="Menú"><ul>{{ enlacesNav(nav, site.cv) }}</ul></nav>
+  </dialog>
 
   <main id="contenido" tabindex="-1">
     {{ content | safe }}

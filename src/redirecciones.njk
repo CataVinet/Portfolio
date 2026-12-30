@@ -1,0 +1,21 @@
+---
+# Páginas que ya no existen: llevan a los proyectos de la Home para no romper enlaces antiguos
+pagination:
+  data: rutas
+  size: 1
+  alias: ruta
+rutas:
+  - /proyectos/
+  - /casos/tarjetas-tapp/
+permalink: "{{ ruta }}"
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Proyectos — Catalina Vinet</title>
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url={{ '/' | url }}#proyectos">
+</head>
+<body><p><a href="/#proyectos">Ver proyectos</a></p></body>
+</html>

@@ -1,19 +1,21 @@
-{# Footer único del sitio. Las páginas interiores llevan el cierre hacia contacto; la Home ya termina en contacto. #}
-<footer class="pie">
-  {% if nav != "home" %}
-  <div class="pie__cierre section">
-    <div>
-      <h2 class="pie__titulo">Conversemos {{ asterisco() }}</h2>
-      <div class="pie__acciones">
-        {{ boton("Contactar", "/#contacto", "acento") }}
-        {% if site.cv %}{{ boton("Ver currículum", site.cv, "secundario", true) }}{% endif %}
+{% from "componentes.njk" import icono, enlace %}
+<footer class="pie" id="contacto" tabindex="-1">
+  <div class="section">
+    <h2 class="pie__titulo">Conversemos {{ icono("asterisco", "asterisco") }}</h2>
+    <div class="pie__contacto">
+      <div class="pie__correo">
+        <a class="pie__direccion" href="mailto:{{ site.correo }}?subject={{ site.asuntoCorreo | urlencode }}">{{ site.correo }}</a>
+        <div class="copiar">
+          <button class="btn btn--inverso" type="button" data-copiar="{{ site.correo }}">Copiar correo</button>
+          <p role="status"></p>
+        </div>
       </div>
+      <ul class="pie__enlaces">
+        <li>{{ enlace("WhatsApp", "https://wa.me/" + site.telefono, "ne", true) }}</li>
+        <li>{{ enlace("LinkedIn", site.linkedin, "ne", true) }}</li>
+        {% if site.cv %}<li><a class="enlace" href="{{ site.cv }}" download><span>Descargar CV</span>{{ icono("sur") }}</a></li>{% endif %}
+      </ul>
     </div>
-  </div>
-  {% endif %}
-  <div class="pie__fila section">
-    <b>{{ site.nombre }}</b>
-    {% if site.telefono %}<a href="tel:+{{ site.telefono }}" aria-label="Llamar al {{ site.telefonoVisible }}">{{ site.telefonoVisible }}</a>{% endif %}
-    <p>© <span data-anio>{{ anio }}</span></p>
+    <p class="pie__cierre"><span>{{ site.nombre }}</span> <span>© <span data-anio>{{ anio }}</span></span></p>
   </div>
 </footer>

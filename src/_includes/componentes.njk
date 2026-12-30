@@ -1,61 +1,22 @@
 {#
-  Componentes del sistema (equivalentes a los componentes de Figma).
-  Uso: {% from "componentes.njk" import imagen, boton %}
+  Componentes del sistema (equivalentes a los componentes «V2» de Figma).
+  Uso: {% from "componentes.njk" import enlace, foto, captura %}
 #}
 
-{# Imagen: si hay archivo lo muestra; si no, deja un placeholder identificado #}
-{% macro imagen(src, alt, clase, etiqueta="", corta="") %}
-  {% if src %}
-    <img class="{{ clase }} imagen" src="{{ src }}" alt="{{ alt }}" loading="lazy" decoding="async">
-  {% else %}
-    <div class="placeholder {{ clase }}"><span>{% if corta %}<span class="solo-amplio">{{ etiqueta }}</span><span class="solo-movil">{{ corta }}</span>{% else %}{{ etiqueta or alt }}{% endif %}</span></div>
-  {% endif %}
-{% endmacro %}
+{% macro icono(nombre, clase="flecha") %}<svg class="{{ clase }}" aria-hidden="true"><use href="#i-{{ nombre }}"/></svg>{% endmacro %}
 
-{% macro cheuron() %}<svg class="cheuron" width="9" height="14" aria-hidden="true"><use href="#i-cheuron"/></svg>{% endmacro %}
+{# Enlace subrayado con flecha: ne | se | sur. «contexto» completa el texto para lectores de pantalla. #}
+{% macro enlace(texto, href, flecha="ne", externo=false, contexto="") %}<a class="enlace" href="{{ href }}"{% if externo %} target="_blank" rel="noopener"{% endif %}><span>{{ texto }}{% if contexto %}<span class="solo-lector">: {{ contexto }}</span>{% endif %}{% if externo %}<span class="solo-lector"> (abre en otra pestaña)</span>{% endif %}</span>{{ icono(flecha) }}</a>{% endmacro %}
 
-{% macro asterisco() %}<span class="asterisco" aria-hidden="true"><svg><use href="#i-asterisco"/></svg></span>{% endmacro %}
+{% macro volver(texto="Proyectos") %}<a class="enlace enlace--volver" href="/#proyectos">{{ icono("oeste") }}<span>{{ texto }}</span></a>{% endmacro %}
 
-{# Botón. tipo: primario | secundario | acento. Sin href queda deshabilitado; con externo abre otra pestaña y lo avisa. #}
-{% macro boton(texto, href, tipo="primario", externo=false) %}
-  {% if href %}<a class="btn btn--{{ tipo }}" href="{{ href }}"{% if externo %} target="_blank" rel="noopener"{% endif %}>{% if externo %}<span>{{ texto }}<span class="solo-lector"> (abre en otra pestaña)</span></span>{% else %}{{ texto }}{% endif %} {{ cheuron() }}</a>
-  {% else %}<a class="btn btn--{{ tipo }}" role="link" aria-disabled="true">{{ texto }} {{ cheuron() }}</a>{% endif %}
-{% endmacro %}
+{# Fotografía. Sin archivo muestra una superficie limpia con el asterisco. #}
+{% macro foto(item, clase="") %}{% if item.src %}<img class="foto {{ clase }}" src="{{ item.src }}" alt="{{ item.alt }}" decoding="async">{% else %}<div class="foto foto--trama {{ clase }}">{{ icono("asterisco", "trama") }}</div>{% endif %}{% endmacro %}
 
-{# Enlace "Ver proyecto": su área cubre toda la tarjeta que lo contiene #}
-{% macro verProyecto(caso) %}
-  <a class="enlace enlace--tarjeta" href="{{ caso.url }}" {% if caso.externo %}target="_blank" rel="noopener"{% endif %} aria-label="Ver proyecto: {{ caso.titulo }}{% if caso.externo %} (abre {{ caso.externo }} en otra pestaña){% endif %}">Ver proyecto {{ cheuron() }}</a>
-{% endmacro %}
+{# Captura real de producto. Declara su tamaño para que la página no salte al cargar. #}
+{% macro captura(ruta, alt, ancho, alto, clase="", diferida=true) %}<img{% if clase %} class="{{ clase }}"{% endif %} src="/img/casos/{{ ruta }}.webp" alt="{{ alt }}" width="{{ ancho }}" height="{{ alto }}"{% if diferida %} loading="lazy"{% endif %} decoding="async">{% endmacro %}
 
-{# Textos de una tarjeta de proyecto #}
-{% macro infoProyecto(caso, nivel="h3") %}
-  <div class="proyecto__info">
-    <p class="proyecto__categoria">{{ caso.categoria }}</p>
-    <{{ nivel }} class="proyecto__titulo" id="p-{{ caso.id }}">{{ caso.titulo }}</{{ nivel }}>
-    {% if caso.empresa %}<p class="proyecto__empresa">{{ caso.empresa }}</p>{% endif %}
-    <p class="proyecto__desc">{{ caso.descripcion }}</p>
-    {{ verProyecto(caso) }}
-  </div>
-{% endmacro %}
+{# Ficha del caso: pares [dato, valor] #}
+{% macro ficha(datos) %}<dl class="ficha">{% for d in datos %}<div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></div>{% endfor %}</dl>{% endmacro %}
 
-{# Imágenes de una tarjeta de proyecto; el marco depende de cada caso #}
-{% macro visualProyecto(caso) %}
-  {% set a = caso.imagenes[0] %}{% set b = caso.imagenes[1] %}
-  <div class="proyecto__visual">
-    {% if caso.id == "credito" %}
-      <div class="telefonos">{{ imagen(a.src, a.alt, "telefono", a.etiqueta, a.etiquetaCorta) }}{{ imagen(b.src, b.alt, "telefono", b.etiqueta, b.etiquetaCorta) }}</div>
-    {% elif caso.id == "webpay" %}
-      <div class="ventana"><b aria-hidden="true"><i></i><i></i><i></i></b>{{ imagen(a.src, a.alt, "ventana__img", a.etiqueta) }}</div>
-    {% elif caso.id == "mercadito" %}
-      <div class="dispositivos"><div class="ventana"><b aria-hidden="true"><i></i><i></i><i></i></b>{{ imagen(a.src, a.alt, "ventana__img", a.etiqueta) }}</div>{{ imagen(b.src, b.alt, "telefono", b.etiqueta) }}</div>
-    {% else %}
-      {{ imagen(a.src, a.alt, "lamina", a.etiqueta) }}
-    {% endif %}
-  </div>
-{% endmacro %}
-
-{# Captura real de un caso (750 px de ancho = 375 a 2x). Declara su tamaño para que la página no salte al cargar. #}
-{% macro captura(nombre, alt, alto, diferida=true) %}<img class="captura" src="/img/casos/credito-tapp/{{ nombre }}.webp" alt="{{ alt }}" width="750" height="{{ alto }}"{% if diferida %} loading="lazy"{% endif %} decoding="async">{% endmacro %}
-
-{# Pantalla dentro de un marco de celular; la imagen mide 750 × 1624 #}
-{% macro dispositivo(ruta, alt) %}<div class="dispositivo"><img src="/img/casos/{{ ruta }}.webp" alt="{{ alt }}" width="750" height="1624" decoding="async"></div>{% endmacro %}
+{% macro cerrar(atributo="data-cerrar") %}<button class="cerrar" type="button" {{ atributo }}>Cerrar {{ icono("cerrar", "cerrar__icono") }}</button>{% endmacro %}
